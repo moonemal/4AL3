@@ -26,6 +26,21 @@ We are currently investigating different class-weighting strategies to address t
 | `preprocessed_data/` | Directory containing the six preprocessed files used by the model notebooks. Can use to look at what preprocessed data looks like. |
  | `Proposal LaTeX/` | Contains the LaTeX source files, bibliography and style files, images of graphs, and compiled project report. CONTAINS THE FINAL PROJECT PROGRESS PDF REPORT. |
 
+### L2_Regularization_Experiments/
+
+The L2 regularization experiments were done in four stages. Each notebook uses the preprocessed data from `preprocessed_data/` and selects the best configuration using the combined validation ROC-AUC.
+
+| File | Description |
+|---|---|
+| `class_weighting_l2_experiments.ipynb` | Stage 1: Grid search over the class weighting exponent alpha (0.5, 0.7, 1.0) and L2 strength (0.0, 0.0001, 0.001, 0.01). |
+| `l2_best_weighting.csv` | Validation results for the best alpha and L2 configuration from Stage 1. |
+| `class_weighting_l2_thresholds.ipynb` | Stage 2: Same grid search as Stage 1, then tunes the decision threshold for each binary complication using validation macro F1. |
+| `l2_best_tuned_thresholds.csv` | Validation results for the best configuration from Stage 2 with tuned thresholds. |
+| `l2_architecture_experiments.ipynb` | Stage 3: Grid search over hidden-layer architectures (Small, Current, Wide, Deep, Large, Paper-sized) and L2 strength (0.001, 0.01, 0.05) with alpha = 0.5 and tuned thresholds. |
+| `l2_architecture_tuned_thresholds.csv` | Validation results for the best architecture from Stage 3. |
+| `l2_bn_dropout_experiments.ipynb` | Stage 4: Grid search over architecture (Current, Wide, Paper-sized), batch normalization (on/off) and dropout (0.0, 0.2, 0.4) with alpha = 0.5, L2 = 0.01 and tuned thresholds. Contains the final model configuration. |
+| `l2_bn_dropout_tuned_thresholds.csv` | Validation results for the final model (Paper-sized [512, 256, 128], batch normalization, dropout 0.4, alpha = 0.5, L2 = 0.01). |
+
 ## Dependencies
 
 The project uses Python and the following libraries:
