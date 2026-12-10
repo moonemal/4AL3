@@ -364,7 +364,7 @@ As explained in Section~\ref{sec:experiments}, the combined validation ROC-AUC w
 
 \paragraph{Stage 1: Experimenting with Weighted Loss Functions and L2 Regularization}
 
-The initial experiment started with the training setup mentioned above, while adding L2 regularization. This was the first hyperparameter added as the original models showed signs of overfitting. The original architecture from the progress report was used where we had a [64,32] architecture. L2 regularization was added to both the hidden layers, and a grid-search was conducted with Alpha = [0.5, 0.7, 1.0] and L2 strength = [0, 0.0001, 0.001, 0.01]. This resulted in 12 different runs and the run that resulted in the highest combined ROC-AUC was chosen. The best hyperparameters in this experiment were determined to be Alpha = 0.5 and L2 = 0.01, which stopped at 27 epochs. Compared to not having L2 regularization with Alpha = 0.5 and L2 = 0, the combined ROC-AUC increased from 0.7399 to 0.7465.L2 = 0.01 gave the highest combined ROC-AUC for every alpha value, while Alpha = 1.0 had the lowest combined ROC-AUC regardless of the L2 strength. Therefore this configuration with Alpha = 0.5 and L2 = 0.01 was chosen and was carried forward into the next experiment. However, the default threshold of 0.5 to predict yes or no for classifications resulted in this model only making 13 positive predictions across the 11 binary targets. This resulted in a binary macro F1 of 0.49 and so the next experiment was threshold tuning.
+The initial experiment started with the training setup mentioned above, while adding L2 regularization. This was the first hyperparameter added as the original models showed signs of overfitting. The original architecture from the progress report was used where we had a [64,32] architecture. L2 regularization was added to both the hidden layers, and a grid-search was conducted with Alpha = [0.5, 0.7, 1.0] and L2 strength = [0, 0.0001, 0.001, 0.01]. This resulted in 12 different runs and the run that resulted in the highest combined ROC-AUC was chosen. The best hyperparameters in this experiment were determined to be Alpha = 0.5 and L2 = 0.01, which stopped at 27 epochs. Compared to not having L2 regularization with Alpha = 0.5 and L2 = 0, the combined ROC-AUC increased from 0.7399 to 0.7465. L2 = 0.01 gave the highest combined ROC-AUC for every alpha value, while Alpha = 1.0 had the lowest combined ROC-AUC regardless of the L2 strength. Therefore this configuration with Alpha = 0.5 and L2 = 0.01 was chosen and was carried forward into the next experiment. However, the default threshold of 0.5 to predict yes or no for classifications resulted in this model only making 13 positive predictions across the 11 binary targets. This resulted in a binary macro F1 of 0.49 and so the next experiment was threshold tuning.
 
 \begin{figure}[H]
     \centering
@@ -599,7 +599,7 @@ Greater emphasis was placed on macro F1, ROC-AUC, PR-AUC, and the confusion matr
     \label{fig:Table for evaluation}
 \end{figure}
 
-As mentioned, and as can be seen in the table, a mean binary accuracy of 83.49, a macro F1-score of 0.5193, and a ROC-AUC of 0.6399 were achieved. PREDS_TAH had an accuracy of 98.82%, a macro F1-score of 0.4970, and a macro recall of 0.5. LET_IS had an accuracy of 74.90%, but a lower F1-score of 0.2094; this indicates that there are issues with the classification of outcomes across the categories. Looking at the table, it is clear that FIBR_JELUD had the highest ROC-AUC among the binary complications at 0.8502, which shows stronger nonlinear performance. Incorporating macro F1, ROC-AUC, PR-AUC, and the confusion matrix is pivotal to understanding the model's performance.
+As mentioned, and as can be seen in the table, a mean binary accuracy of 83.49\%, a macro F1-score of 0.5193, and a ROC-AUC of 0.6399 were achieved. \texttt{PREDS\_TAH} had an accuracy of 98.82\%, a macro F1-score of 0.4970, and a macro recall of 0.5. \texttt{LET\_IS} had an accuracy of 74.90\%, but a lower F1-score of 0.2094; this indicates that there are issues with the classification of outcomes across the categories. Looking at the table, it is clear that \texttt{FIBR\_JELUD} had the highest ROC-AUC among the binary complications at 0.8502, which shows stronger nonlinear performance. Incorporating macro F1, ROC-AUC, PR-AUC, and the confusion matrix is pivotal to understanding the model's performance.
 
 \section{Progress}\label{sec:progress}
 
@@ -819,29 +819,17 @@ Anaum Sajjad worked on the initial progress report model implementations, and th
 
 Bhavya Patel worked on the data preprocessing and the L2 regularization experiments, and selected the final model. She wrote the sections: ``Dataset'' (from the progress report), updating the implementation sections from the progress report, the ``L2 Regularization Experiments'' section, ``Final Model Selection'' section and ``Progress''.
 
-Lakysha Moonemalle worked on the L1 regularization experiments, Baseline model, and wrote out sections "Introduction" (from the progress report), "Related work"  (from the progress report), updated the implementation section and did the "Evaluation" Section
+Lakysha Moonemalle worked on the L1 regularization experiments, Baseline model, and wrote out sections "Introduction" (from the progress report), "Related work"  (from the progress report), updated the implementation section and did the "Evaluation" section.
 
-Any sections that were not listed above were worked on collectively by all members 
+Any sections that were not listed above were worked on collectively by all members.
+ 
 \section*{AI Disclosure}
 % --- AI disclosure goes here ---
 ChatGPT was used by all the members of the group for boilerplate code snippets and helping with tough to determine decisions. We used 40 prompts which resulted in 172.8g of C02 emissions.
 
 % Custom bibliography entries only
+\nocite{kwon2019}
 \bibliography{custom}
-% Kwon et al. (2019)
-\citet{kwon2019}
-
-% (Golovenkin et al., 2020)
-\citep{golovenkin2020}
-
-% Yavru and Yılmaz Gündüz (2022)
-\citet{yavru2022}
-
-% Makhmudov et al. (2025)
-\citet{makhmudov2025}
-
-% Caruana (1997)
-\citet{caruana1997}
 
 % \appendix
 
