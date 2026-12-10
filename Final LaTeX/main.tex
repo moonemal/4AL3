@@ -26,7 +26,7 @@
 %
 % and set <dim> to something 5cm or larger.
 
-\title{Group 34 Progress Report:\\Prediction of Myocardial Infarction Complications and Outcomes}
+\title{Group 34 Final Report:\\Prediction of Myocardial Infarction Complications and Outcomes}
 
 
 \author{Bhavya Patel, Anaum Sajjad, Lakysha Moonemalle\\
@@ -78,24 +78,23 @@
 
 \section{Introduction}
 
-Myocardial Infarction, commonly known as a heart attack, may lead to complications and other outcomes. There is a need to be attentive to the early identification of vulnerable patients who may develop complications. It could be incredibly difficult to track how vulnerable someone is to complications because there are other underlying causes such as age, race, medical history, symptoms, and clinical measurements.
-
-We use the Myocardial Infarction Complications dataset from the UCI Machine Learning Repository. This dataset contains 1,700 patient records, 111 input features, and 12 outcome variables (Golovenkin et al., 2020). The prediction task contains 11 binary complications and 1 eight-class categorical outcome.
-
-Our model focuses on the clinical information available after 48 hours, model focuses on clinical information available through the first 48 hours of hospitilization.  After dropping additional columns and preprocessing the feature count will drop to 107 allowing us to investigate trade-offs between earlier prediction and predictive performance.
+Myocardial Infarction, commonly known as a heart attack, may lead to complications and other outcomes. There is a need to be attentive to the early identification of vulnerable patients who may develop complications. It could be incredibly difficult to track how vulnerable someone is to complications because there are other underlying causes such as age, race, medical history, symptoms, and clinical measurements. We use the Myocardial Infarction Complications dataset from the UCI Machine Learning Repository. This dataset contains 1,700 patient records, 111 input features, and 12 outcome variables \citep{golovenkin2020}. The prediction task contains 11 binary complications and 1 eight-class categorical outcome. Our model focuses on the clinical information available after 48 hours. After dropping additional columns and preprocessing the feature count will drop to 107 allowing us to investigate trade-offs between earlier prediction and predictive performance.
 
 \section{Related Work}
 
-There has been research aimed to developing stratification for the mortality of patients with acute myocardial infarction. (Kwon et al., 2019) investigated mortality prediction using the data found from 22,875 patients, this demonstrates the potential of deep learning for health risk prediciton.
+Some related papers were referenced for inspiration throughout our many experiments and final model.
 
-Yavru and Yılmaz Gündüz (2022) developed a deep learning model using hidden layers, dropout, and skip connections to predict myocardial infarction complications. Investigated training on both original and augmented data, reporting an overall binary accuracy of 92%. Recently, Makhmudov et al. (2025) proposed multi-task deep learning to predict 11 binary complications and one eight-class categorical outcome using the same dataset. Support the prediction of multiple related clinical outcomes.
+\paragraph{\citet{makhmudov2025}}
 
-Multi-task learning is particularly relevant to our approach since it would allow models to learn multiple related prediction tasks at the same time. (Caruana, 1997) demonstrated that multi-task learning improves generalization by sharing information between related tasks through common representations, motivating the MLP.
+This paper proposed a multitask deep learning model for the same dataset using all 111 clinical features, which is the information available when patients are hospitalized for up to 72 hours. They used three shared hidden layers [512,256,128] with batch normalization and a dropout rate of 0.4. They also used oversampling for the minority classes. This inspired our group to try deeper and wider architectural configurations for the model. It directly influenced the direction of our L2 regularization experiments, as it led us to explore larger network architectures as well as batch normalization and dropout. Through the iterative experimentation process which is described in section~\ref{sec:l2}, the best L2 regularization configuration ended up using the same architecture, batch normalization and dropout rate as their model, however some of the activation functions were different and data preprocessing approaches were also different. Unlike their approach, we did not experiment with oversampling the minority classes and instead opted to use class-weighted loss functions. This decision was made as we had to deal with 12 targets including 1 8-class categorical target. This means that copying a patient that has a rare complication to try and get more positive classifications also might copy over other positive classifications of that patient. throws off the balance of the other targets in the training set, especially with only 1190 patients in our training set. Therefore, instead of trying to balance this, we decided to try and handle the class imbalance using class-weighted loss functions, which gives each target its own weight without changing the data.
 
+\paragraph{\citet{zhou2006}}
+
+This paper looked at ways to handle class imbalance for training neural networks. It introduced the idea of ``threshold moving'' which is when the decision threshold for turning a predicted probability into a yes or a no is changed after training. It is a great approach that doesn't require you to change the training data. This influenced our L2 regularization experiments, because even with class-weighted loss functions, the model very rarely predicted a complication at the 0.5 threshold we had. Because of this, a separate threshold was tuned for each binary complication on the validation set, which is described in Section~\ref{sec:l2}.
 
 \section{Dataset}
 
-We are using the publicly available \href{https://archive.ics.uci.edu/dataset/579/myocardial+infarction+complications}{Myocardial Infarction Complications dataset} from the UCI Machine Learning Repository. As the dataset is annotated, no additional annotation was done. The dataset contains 1700 patient records with 111 features and 12 target columns. The input features include patient demographics along with clinical measurements and information. The 12 target variables consist of 11 binary outcomes and one 8-class categorical outcome.
+We are using the publicly available \href{https://archive.ics.uci.edu/dataset/579/myocardial+infarction+complications}{Myocardial Infarction Complications dataset} from the UCI Machine Learning Repository. As the dataset is annotated, no additional annotation was done. The dataset contains 1700 patient records with 111 features and 12 target columns. The input features include patient demographics along with clinical measurements and information. The 12 target variables consist of 11 binary outcomes and one 8-class categorical outcome. For the 48-hour vs 72-hour experiment in section~\ref{sec:4872}, two subsets of the input features were prepared to represent 48-hour and 72-hour clinical observation windows, allowing the predictive performance of the models to be evaluated under different levels of available clinical information.
 
 \subsection{Feature Selection and Missing Data}
 
@@ -107,7 +106,7 @@ After feature selection was complete, there were 107 input features remaining. T
 
 \subsection{Target Distribution and Data Splitting}
 
-Although the target columns contained no missing values, there was a large class imbalance. Most binary target columns had above 1600 ``no'' instances and under 100 ``yes'' instances. The categorical target column ``LET\_IS'' had categories 6 and 7 representing under 2\% of the outcomes. To preserve the distribution of possible outcomes across the train, test and validation sets, the split was done using iterative stratification. As iterative stratification required binary labels, the categorical target column LET\_IS was temporarily one-hot encoded into 8 columns. The indices found in the split were then applied to do the split on the original dataset to allow LET\_IS to remain a categorical column. The dataset was divided into 70\% train, 15\% validation and 15\% test.
+Although the target columns contained no missing values, there was a large class imbalance. Most binary target columns had above 1600 ``no'' instances and under 100 ``yes'' instances. The categorical target column ``LET\_IS'' had categories 6 and 7 representing under 2\% of the outcomes. To preserve the distribution of possible outcomes across the train, test and validation sets, the split was done using iterative stratification. As iterative stratification required binary labels, the categorical target column LET\_IS was temporarily one-hot encoded into 8 columns. The indices found in the split were then applied to do the split on the original dataset to allow LET\_IS to remain a categorical column. The dataset was divided into 70\% train, 15\% validation and 15\% test resulting in 1190, 255 and 255 patients, respectively.
 
 \subsection{Missing Value Imputation and Feature Scaling}
 
@@ -115,21 +114,28 @@ Missing value imputation and feature scaling were done after the split to preven
 
 For feature scaling, similarly, the scalers were fitted to the train set before being applied to the validation and test sets. The numerical features were scaled using \texttt{StandardScaler}. The ordinal features and the partially ordered feature were scaled using \texttt{MinMaxScaler} to map values between 0 and 1. The binary columns were left as is. The resulting datasets were named: \texttt{X\_train}, \texttt{y\_train}, \texttt{X\_validation}, \texttt{y\_validation}, \texttt{X\_test}, \texttt{y\_test}.
 
-\subsection{Future Considerations}
+\subsection{72-Hour Dataset}
 
-In the future, the partially ordered column \texttt{ZSN\_A} might be investigated further as it has 2 severity branches and therefore does not follow a single ordinal ranking, but currently it has been left in its original form.
+To compare the predictive performance of the models under 48-hour and 72-hour clinical observation windows, a separate preprocessed dataset was generated for the 72-hour configuration. The same feature selection and preprocessing procedures were applied, with the exception of retaining the three features corresponding to information available after 48 hours of hospitalization (\texttt{R\_AB\_3\_n}, \texttt{NA\_R\_3\_n}, and \texttt{NOT\_NA\_3\_n}). Features with excessive missing values, \texttt{KFK\_BLOOD} and \texttt{IBS\_NASL}, were still excluded, and the binary indicator \texttt{EMR\_RES\_BLOOD} was retained. This resulted in a total of 110 input features for the 72-hour observation window, compared to 107 for the 48-hour observation window.
+
 
 \section{Features}
 
-The multitask MLP receives the preprocessed clinical features as input. Missing values were imputed, and numerical features were scaled before converting them into numerical arrays for model training. Representation learning was performed using two shared hidden layers. The first hidden layer has 64 neurons and the second has 32, and both use ReLU as the activation function. These layers learned non-linear combinations of the input features and are used to predict two separate output branches, which are the binary complications and the multiclass LET\_IS outcome. Both prediction tasks are part of a single neural network, which allows them to share the learned representation. Feature selection was used to remove variables based on their availability during the observation window and according to how many of their values were missing. No separate embedding layers or data augmentation techniques were used.
+The multitask MLP receives the preprocessed clinical features as input. Missing values were imputed, and numerical features were scaled before converting them into numerical arrays for model training. Representation learning was performed using the shared hidden layers of the MLP. The number and size of these layers were varied across the experiments, and the final model uses three shared hidden layers with 512, 256 and 128 neurons. These layers learned non-linear combinations of the input features and are used to predict two separate output branches, which are the binary complications and the multiclass LET\_IS outcome. Both prediction tasks are part of a single neural network, which allows them to share the learned representation. Feature selection was used to remove variables based on their availability during the observation window and according to how many of their values were missing. No separate embedding layers or data augmentation techniques were used.
 
-\section{Implementation}
+\section{Implementation}\label{sec:implementation}
 
-\subsubsection{Model Architecture}
+To improve on the models from the progress report, we explored three separate directions: L1 regularization, L2 regularization, and a comparison between features available within 48 hours and within 72 hours of hospitalization. All three directions use the same multitask MLP structure, loss functions and optimization setup to begin with, described in Sections~\ref{sec:architecture}--\ref{sec:optimization}. Within each direction, further incremental experiments were done, including class-weighting strength, network architecture, batch normalization, dropout and threshold tuning. The best model from each direction was then compared on the validation set to select one final model which is discussed in section~\ref{sec:final}, and then further analyzed for evaluation on the test set.
 
-We implemented a multitask Multilayer Perceptron (MLP) using TensorFlow and the Keras API to predict myocardial infarction complications and outcomes. The preprocessed clinical patient features are provided as input to the model, which consists of two shared fully connected hidden layers. The model layers are discussed in Section~4. The neural network contains two output branches.The first branch predicts the probability of each binary complication, where the branch consists of 11 neurons with sigmoid as the activation function. The second branch predicts the categorical LET\_IS outcome, where the branch consists of 8 neurons with softmax as the activation function. 
+\subsection{Shared Model Setup}\label{sec:shared}
 
-\subsubsection{Loss Function}
+This section describes the shared model setup that was used as the starting point for all experiments. It covers the model architecture, loss functions and optimization technique. Any changes made to this setup in each experiment are described in Section~\ref{sec:experiments}.
+
+\subsubsection{Model Architecture}\label{sec:architecture}
+
+We implemented a multitask Multilayer Perceptron (MLP) using TensorFlow and the Keras API to predict myocardial infarction complications and outcomes. The preprocessed clinical patient features are provided as input to the model, which consists of shared fully connected hidden layers. The number and size of the hidden layers, the activation functions, as well as the use of batch normalization and dropout, were varied across the experiments in Section~\ref{sec:experiments}, and the final model's architecture is described in Section~\ref{sec:final}. The neural network contains two output branches. The first branch predicts the probability of each binary complication, where the branch consists of 11 neurons with sigmoid as the activation function. The second branch predicts the categorical LET\_IS outcome, where the branch consists of 8 neurons with softmax as the activation function.
+
+\subsubsection{Loss Function}\label{sec:loss}
 
 There is significant class imbalance in the dataset. To address this problem, we use class-weighted cross-entropy loss functions. Without weighted loss functions, the model tends to predict mostly negative outcomes for binary complications and the majority class for \texttt{LET\_IS}.
 
@@ -139,13 +145,23 @@ The positive class weights for binary complications are calculated using:
     w^{+} = \left(\frac{N_{\text{negative}}}{N_{\text{positive}}}\right)^{\alpha}
 \end{equation}
 
+The positive class weight is calculated as the ratio of the number of negative instances to the number of positive instances, raised to the power of alpha.
+
 For binary complications, we use the Binary Weighted Cross-Entropy:
 
 \begin{equation}
     \mathcal{L}_{\text{binary}} =
     -\left[
-    y\log(p) + (1-y)\log(1-p)
+    w^{+}y\log(p) + (1-y)\log(1-p)
     \right]
+\end{equation}
+
+The binary weighted cross-entropy calculates the loss based on the difference between the actual binary label and the predicted probability, accounting for both positive and negative outcomes.
+
+The class weights for the multiclass outcome are calculated using:
+
+\begin{equation}
+    w_y = \left(\frac{N}{8\,N_y}\right)^{\alpha}
 \end{equation}
 
 For the multiclass outcome, we use the Weighted Sparse Categorical Cross-Entropy:
@@ -155,11 +171,13 @@ For the multiclass outcome, we use the Weighted Sparse Categorical Cross-Entropy
     = -w_y\log(p_y)
 \end{equation}
 
-The model combines the two losses by adding them.
+The weighted sparse categorical cross-entropy calculates the loss for the correct predicted class, multiplied by its corresponding class weight.
 
-We experimented with three weighting strategies, which were full inverse-frequency weighting, square-root weighting and weighting with alpha=0.7, which is the intermediate of the previous two. Full weighting (alpha=1.0) caused the model to predict a large number of positive complications, but also predicted a huge number of false positive complications. The square root weighting (alpha=0.5) only predicted a few true positive complications, causing an increase in the prediction of false negatives. The weighting with alpha=0.7 is intermediate between the previous two weighted loss functions. This approach was able to predict more True positives and fewer false negatives, but more false positives.
+The model combines the two losses by adding them. In the regularization experiments, an L1 ($\lambda\sum|W|$) or L2 ($\lambda\sum W^{2}$) penalty on the model weights was also added.
 
-\subsubsection{Optimization Technique}
+In the progress report, we experimented with three weighting strategies, which were full inverse-frequency weighting, square-root weighting and weighting with alpha=0.7, which is the intermediate of the previous two. Full weighting (alpha=1.0) caused the model to predict a large number of positive complications, but also predicted a huge number of false positive complications. The square root weighting (alpha=0.5) only predicted a few true positive complications, causing an increase in the prediction of false negatives. The weighting with alpha=0.7 is intermediate between the previous two weighted loss functions. This approach was able to predict more true positives and fewer false negatives, but more false positives. Based on this, alpha=0.7 was used as the starting point for the final experiments. The L1 (section~\ref{sec:l1}) and L2 (section~\ref{sec:l2}) regularization experiments then tested all three values again using the combined ROC-AUC which is explained in their respective experiment sections, where the best alpha value was selected.
+
+\subsubsection{Optimization Technique}\label{sec:optimization}
 
 The Adam optimizer was used to train the model with a learning rate of $0.001$ and a batch size of $32$. Adam was selected because it adaptively adjusts parameter updates using the first and second moments of gradient estimates.
 
@@ -171,54 +189,188 @@ Precision and recall were used as training metrics for binary complication predi
 
 Since the \texttt{LET\_IS} output represents a multiclass classification problem with $8$ possible classes, sparse categorical accuracy was used because the target labels are stored as integer class indices rather than one-hot encoded vectors.
 
-\section{Results}
+\subsubsection{Baseline Model}\label{sec:baseline}
 
-\subsubsection{Results}
+A majority-class baseline was used to compare against the final model selected. For the 11 binary complications, the majority class is 0, so the baseline always predicts that the patient will not experience the complication. For \texttt{LET\_IS}, the majority class is also 0, so the baseline always predicts class 0. Since it gives every patient the same prediction, it has an ROC-AUC of 0.5 for every target. On the validation set, it achieves a mean binary accuracy of 92.76\% and a mean binary macro F1 of 0.4807, and a \texttt{LET\_IS} accuracy of 84.31\% and a \texttt{LET\_IS} macro F1 of 0.1144. This proves how accuracy can be misleading on this dataset due to the extreme class imbalance, since a model that never predicts a complication still has high accuracy.
 
-The model with the full class weighting increased the number of positive predictions significantly. For instance, the FIBR\_PREDS contains 26 positive cases, and the model predicted 92 positive cases; hence, this type of weighting caused overprediction. The validation loss for this model barely decreased over many epochs, where its initial validation loss was 3.423, and the final was 3.289. The Square-root weighting had the opposite effect, with a decreased number of positive complication predictions. For instance, the FIBR\_PREDS contains 26 positive cases, and the model predicted only 1 positive case. The validation loss over many epochs was comparatively lower than the full weighting model, from initial being 1.856 and the final loss being 1.466. The intermediate weighting with alpha=0.7 had a relatively more balanced result when compared to the previous two models. For instance, the FIBR\_PREDS contains 26 positive cases, and the model predicted only 13 positive cases. The validation loss was lower than the full weighting model but higher than the square-root model, from an initial value of 2.255 to a final value of 2.007. These experiments provided a basis for further investigation of loss weighting and model generalization.
+\subsection{Experimentation}\label{sec:experiments}
 
-\begin{figure}[htbp]
+Section~\ref{sec:shared} describes the starting conditions shared by all experiments: the multitask MLP structure, the class-weighted loss functions and the training setup. Each of the following sections only describes what was changed from this starting point, such as the regularization method, class-weighting strength, network architecture, batch normalization, dropout and the decision threshold. All choices made to tune the hyperparameters were based on the validation set.
+
+For the L1 and L2 regularization experiments, certain design choices were made to determine what the ``best settings'' were. Validation loss was not used to compare the different hyperparameter configuration experiments. This was because the validation loss would shift as the class weights would change based on the class-weighting exponent (Alpha), and the regularization penalty would change based on the network configuration and regularization strength, making it an unfair basis for comparison. Instead a combined validation ROC-AUC was used, which was the average of the mean ROC-AUC of the 11 binary targets and the macro ROC-AUC of the \texttt{LET\_IS} target. This equally weighs the 2 tasks of classifying the binary complications and the multi-class target. As some complications are very rare to develop, there are only 3-8 positive cases in the validation set, which makes certain metrics unstable, such as F1, precision, and recall. As ROC-AUC does not rely on a threshold, it is more stable and therefore was chosen as the metric to make a selection of the ``best'' hyperparameters. Macro F1 was still calculated and reported for final validation metrics of the experiments.
+
+\subsubsection{L1 Regularization Experiments}\label{sec:l1}
+
+% --- Lakysha: L1 regularization experiments go here ---
+
+\subsubsection{L2 Regularization Experiments}\label{sec:l2}
+
+All the L2 regularization experiments use a multitask MLP and use an iterative process to come to a model with the ``best'' hyperparameters when paired with L2 regularization. The experiments were run in 4 separate notebooks with each stage of experimentation narrowing down certain hyperparameter selections, which then carried into the next stage of experimentation.
+
+All the training setup is the same across the notebooks. The loss functions are the sum of the weighted binary cross-entropy for the 11 binary classes and a weighted sparse categorical cross-entropy for LET\_IS. The L2 penalty is added on the hidden-layer weights. The optimizer is Adam with a learning rate of 0.001 and a batch size of 32 for up to 50 epochs with early stopping based on the validation loss. The early stopping has a patience of 5, and the best weights are chosen from that. All choices made to tune the hyperparameters were based on the validation set.
+
+As explained in Section~\ref{sec:experiments}, the combined validation ROC-AUC was used to select the ``best'' hyperparameters instead of validation loss.
+
+\paragraph{Stage 1: Experimenting with Weighted Loss Functions and L2 Regularization}
+
+The initial experiment started with the training setup mentioned above, while adding L2 regularization. This was the first hyperparameter added as the original models showed signs of overfitting. The original architecture from the progress report was used where we had a [64,32] architecture. L2 regularization was added to both the hidden layers, and a grid-search was conducted with Alpha = [0.5, 0.7, 1.0] and L2 strength = [0, 0.0001, 0.001, 0.01]. This resulted in 12 different runs and the run that resulted in the highest combined ROC-AUC was chosen. The best hyperparameters in this experiment were determined to be Alpha = 0.5 and L2 = 0.01, which stopped at 27 epochs. Compared to not having L2 regularization with Alpha = 0.5 and L2 = 0, the combined ROC-AUC increased from 0.7399 to 0.7465.L2 = 0.01 gave the highest combined ROC-AUC for every alpha value, while Alpha = 1.0 had the lowest combined ROC-AUC regardless of the L2 strength. Therefore this configuration with Alpha = 0.5 and L2 = 0.01 was chosen and was carried forward into the next experiment. However, the default threshold of 0.5 to predict yes or no for classifications resulted in this model only making 13 positive predictions across the 11 binary targets. This resulted in a binary macro F1 of 0.49 and so the next experiment was threshold tuning.
+
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\textwidth]{graphs/Full-weight_graph.png}
-    \caption{Full-Weighted multitask MLP model.}
-    \label{fig:model_architecture}
+    \includegraphics[width=\columnwidth]{graphs/l2_stage1_grid.png}
+    \caption{Stage 1 grid search results for each Alpha and L2 strength, ranked by combined validation ROC-AUC.}
+    \label{fig:l2-stage1-grid}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\textwidth]{graphs/Square-root_graph.png}
-    \caption{Square-root Weighted multitask MLP model.}
-    \label{fig:model_architecture}
+    \includegraphics[width=\columnwidth]{graphs/l2_stage1_summary.png}
+    \caption{Stage 1 validation metrics for each target (Alpha = 0.5, L2 = 0.01, threshold of 0.5).}
+    \label{fig:l2-stage1-summary}
 \end{figure}
 
-\begin{figure}[htbp]
+\begin{figure}[H]
     \centering
-    \includegraphics[width=0.3\textwidth]{graphs/Intermediate_graph.png}
-    \caption{Intermediate Weighted multitask MLP model.}
-    \label{fig:model_architecture}
+    \includegraphics[width=\columnwidth]{graphs/l2_stage1_loss.png}
+    \caption{Training and validation loss for the Stage 1 model (Alpha = 0.5, L2 = 0.01).}
+    \label{fig:l2-stage1-loss}
 \end{figure}
 
-\subsubsection{Baseline Comparison}
+\paragraph{Stage 2: Experimenting with Weighted Loss Functions, L2 Regularization and Threshold Tuning}
 
-In the baseline model, the majority class is 0 for the 11 binary complications, so the baseline always predicts the patient will not experience the complication. The majority class is 0 for the LET\_IS, so the baseline always predicts class 0. We created another Jupyter notebook that takes all the metrics for all the models and compares them to evaluate which model performed better. The intermediate weighting model for the 11 binary complications had the highest mean macro F1-score of 0.5153, when compared to the baseline with 0.4807. But the intermediate model did not perform as well for predicting the positive complication, and instead the full-weighting model performed better with 0.5523, when compared to the baseline with 0.500. But at the same time, the full-weighting model had a lower macro F1 score and accuracy when compared to the baseline. The square-root model for the multiclass LET\_IS outcome performed the best compared to every model, where the macro F1 score was 0.2511, the accuracy was 0.8588, and the macro precision was 0.3210. The full-weighting model had a better macro recall of 0.2981; however, it had the lowest accuracy for both binary complications and LET\_IS outcome, with an accuracy of 0.6050 and 0.5725, respectively. It had a lower accuracy score than the baseline model, which calls for further investigation. Overall, the square-root and the intermediate model performed well when we consider the macro F1-score, but it also struggles with the imbalanced data.
+This experiment uses the same model from Stage 1 where Alpha = 0.5 and L2 strength = 0.01 but the decision threshold is tuned. Figure~\ref{fig:l2-stage1-summary} from stage 1 shows that this is why tuning the threshold for each target separately is something that should be considered as most of the binary targets have a Macro Recall of 0.5 meaning they were all classified as ``No'' even though they had ROC-AUC values above 0.5 so some level of ranking by risk was happening. This approach is called ``threshold moving'' \citep{zhou2006}, where the cutoff threshold value for turning a probability predicted into a yes or a no, is changed after training.
 
-\section{Evaluation Strategy}
+For each of the binary targets, thresholds from 0.05 to 0.95 were tested on the validation set, and the threshold with the highest value for Macro F1 was chosen for that target. Macro F1 was used instead of positive-class F1 because it averages the F1 of both the positive and negative classifications, so a threshold has to catch real positives while still correctly predicting patients with a ``no'' classification. LET\_IS does not need this, as it predicts the class with the highest probability rather than using a threshold.
 
-To evaluate the multi-task learning model, there is a division of the preprocessed dataset for Myocardial Infarction Complications. The data is split into 3 sets: training, validation, and testing, in a 70/15/15 split. Within the training set, there are 1,190 patient sets; our validation and testing sets contain 255 records each. There are 107 input features and 12 outcomes (11 binary complications and 1 eight-class categorical outcome).
+All the thresholds were between 0.21 and 0.45, which were below the default value of 0.5 used in the Stage 1 experiment. The number of positive predictions increased from 13 to 137 with 39 being true positives. This is a good change as an early warning predictor for medical complications predicting more false positives(within reason) is preferred over missing a prediction. Some binary targets such as \texttt{JELUD\_TAH}, \texttt{FIBR\_JELUD} and \texttt{P\_IM\_STEN} still had no positive predictions, however it was an overall improvement. The Macro Recall for a lot of the binary targets that was at 0.50 increased ranging from around 0.50 - 0.70. Taking the mean of all the Macro F1 scores of the binary targets from Stage 1 and Stage 2, the mean Macro F1 increased from 0.490 to 0.561. The thresholds do not impact the ROC-AUC as it is threshold independent, and therefore this idea of threshold tuning was carried forwards to the next experiment.
 
-Here, we are training a model; the training set is used to take these data points and train the model to see what it can do; validation is used primarily to help monitor the performance and compare the model configurations. Lastly, testing is crucial to ensure the chosen model meets standards. In our implementation, we used a fixed train-validation split instead of k-fold cross-validation.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\columnwidth]{graphs/l2_stage2_thresholds.png}
+    \caption{Tuned decision threshold for each binary complication.}
+    \label{fig:l2-stage2-thresholds}
+\end{figure}
 
-The evaluation strategy will focus on 4 main things: accuracy, precision, recall, and F1 score for binary complication outcomes. Many complications will occur infrequently; accuracy by itself could be too low to represent a model's ability to identify patients at risk. Looking at specific complications like the \texttt{PREDS\_TAH} complication there are only 14 positive cases within the training set, there are 3 in validation and then lastly 3 in testing set.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage2_positives.png}
+    \caption{Actual and predicted positives for each binary complication after threshold tuning.}
+    \label{fig:l2-stage2-positives}
+\end{figure}
 
-A confusion matrix is used to examine all the false negatives and false positives in a dataset; the \texttt{LET\_IS} categorical outcome is used to evaluate a model's prediction. The model is compared against a majority-class baseline to see whether the multi-task learning approach provides improvement over predicting the most common outcome.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage2_summary.png}
+    \caption{Stage 2 validation metrics for each target with tuned thresholds.}
+    \label{fig:l2-stage2-summary}
+\end{figure}
 
-\section{Feedback and Plans}
+\paragraph{Stage 3: Experimenting with Weighted Loss Functions, L2 Regularization, Architecture and Threshold Tuning}
 
-The TA (Shreya) recommended comparing our current MLP using 48-hour features with the same architecture using 72-hour features to see the impact of reduced input features. She also suggested experimenting with L1 and L2 regularization to reduce overfitting, exploring other models, and including all project files with a detailed README.
+This experiment used Alpha = 0.5 from Stage 1 and the idea of threshold tuning from Stage 2. It looked at whether changing the width and depth of a network can improve the model using different L2 regularization strength values. Six different hidden layer architectures were tested: ``Small'' [32, 16], ``Current'' [64, 32], ``Wide'' [128, 64], ``Deep'' [64, 32, 16], ``Large'' [128, 64, 32] and ``Paper-sized'' [512, 256, 128], which is the architecture used by \citet{makhmudov2025}. As L2 strength values can perform differently based on the network architecture, L2 values of [0.001, 0.01,0.05] were tested with these architectures. This resulted in a total of 18 different runs over the grid search.
 
-Our initial experiments addressed class imbalance using full inverse-frequency, square-root weighting, and weighting with an exponent of 0.7. Full weighting produced many false positives (127 for \texttt{PREDS\_TAH} and 0 true positives), while square-root weighting predicted almost all negatives. All models struggled with rare complications. The full weighting model also showed a lower training loss (under 2) than validation loss (around 3.3), suggesting possible overfitting.
+The best configuration was ``Wide'' [128,64] which had a combined ROC-AUC of 0.7571 compared to the 0.7465 for the ``Current'' architecture from stage 1. The ``Wide'' architecture was followed by ``Paper-sized'' (0.7516) and ``Current'' (0.7465), all with L2 = 0.01. The three-layer architectures (``Deep'' and ``Large'') performed worse than the two-layer ones, and while ``Paper-sized'' had the highest LET\_IS ROC-AUC, it did not improve the binary targets, so a larger network alone did not improve the model. After threshold tuning, ``Wide'' had a mean binary Macro F1 of 0.552, close to the 0.561 from Stage 2. Since the top three configurations were close, L2 = 0.01 and the ``Wide'', ``Paper-sized'' and ``Current'' architectures were carried forward into the next experiment.
 
-Moving forward, we plan to evaluate binary targets using precision, recall, F1-score, and precision-recall AUC as well as doing performance evaluation for each class in the \texttt{LET\_IS} target column. We will investigate L1/L2 regularization, alternative architectures, and cross-validation due to the low number of positive outcomes. After selecting the best configuration using validation results, we will evaluate it on the test set. Finally, we will compare the 48-hour and 72-hour feature sets to determine whether complications can be predicted using only information available within the first 48 hours of hospitalization which addresses our main research question.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage3_grid.png}
+    \caption{Stage 3 grid search results for each architecture and L2 strength, ranked by combined validation ROC-AUC.}
+    \label{fig:l2-stage3-grid}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage3_summary.png}
+    \caption{Validation metrics for each target for the best Stage 3 model (``Wide'' [128, 64], L2 = 0.01) with tuned thresholds.}
+    \label{fig:l2-stage3-summary}
+\end{figure}
+
+\paragraph{Stage 4: Experimenting with Weighted Loss Functions, L2 Regularization, Architecture, Batch Normalization, Dropout and Threshold Tuning}
+
+This experiment used Alpha = 0.5 and L2 = 0.01 from the previous stages, threshold tuning from Stage 2, and the ``Current'', ``Wide'' and ``Paper-sized'' architectures from Stage 3. It looked at whether adding batch normalization and dropout to the hidden layers would improve the model. Each dense hidden layer was followed by batch normalization which could be on or off, a ReLU activation function and dropout rates [0.0, 0.2, 0.4]. This resulted in a total of 18 different runs over the grid search.
+
+The batch normalization on its own caused the model to stop training early (trained 15-16 epochs), but combined with dropout it performed significantly better, with the top four configurations using both batch normalization and dropout.
+
+The best configuration was ``Paper-sized'' with batch normalization and a dropout rate of 0.4, which had the highest combined ROC-AUC of 0.7852, while the next best configuration only had a combined ROC-AUC of 0.7648. It also had the highest binary ROC-AUC of 0.6948 and LET\_IS ROC-AUC of 0.8756. This shows that the larger network only improved the model once batch normalization and dropout were added which is a very similar setup to Makhmudov et al.
+
+The threshold tuning resulted in a mean binary Macro F1 of 0.558 the and LET\_IS Macro F1 was 0.216. It also resulted in all 11 binary targets having at least one true positive. 318 positive predictions were made with 65 true positives. It also managed to predict all 8 LET\_IS classes.
+
+Therefore the final configuration for L2 regularization experiments was ``Paper-sized'' [512, 256, 128] architecture, with Alpha = 0.5, L2 = 0.01, batch normalization, a dropout rate of 0.4 and tuned thresholds for each binary target.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage4_grid.png}
+    \caption{Stage 4 grid search results for each architecture, batch normalization setting and dropout rate, ranked by combined validation ROC-AUC.}
+    \label{fig:l2-stage4-grid}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/l2_stage4_loss.png}
+    \caption{Training and validation loss for the final L2 model (``Paper-sized'' [512, 256, 128], batch normalization, dropout = 0.4).}
+    \label{fig:l2-stage4-loss}
+\end{figure}
+
+
+\subsubsection{48-Hour vs 72-Hour Experiments}\label{sec:4872}
+
+% --- Anaum: 48-hour vs 72-hour experiments go here ---
+
+
+\subsection{Final Model Selection}\label{sec:final}
+
+The best model from each experiment direction, along with the original MLP from the progress report as a trained baseline, was compared on the validation set using the combined ROC-AUC (explained in section~\ref{sec:experiments}). Table~\ref{tab:final} shows these models compared to the majority-class baseline.
+
+\begin{table}[H]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{llcccccc}
+\hline
+Model & Configuration & Time & Binary Roc-AUC & LET\_IS ROC-AUC & Combined ROC-AUC & Binary Macro F1 & LET\_IS Macro F1 \\
+\hline
+Majority Baseline & N/A & 48 h & 0.5 & 0.5 & 0.5 & 0.4807 & 0.1144 \\
+Original MLP (progress report) & $\alpha$ = 0.7 & 48 h & 0.6328 & 0.8251 & 0.7290 & 0.5145 & 0.2207 \\
+L1 Best & $\alpha$ = 0.5, L1 = 0.001 & 48 h & 0.6516 & 0.8449 & 0.7483 & - & 0.2920 \\
+L2 Best & $\alpha$ = 0.5, L2 = 0.01, dropout = 0.4 & 48 h & 0.6948 & 0.8756 & 0.7852 & 0.5581 & 0.2158 \\
+42h vs 72h Best & $\alpha$ = 0.7, L2 = 0.001, dropout = 0.4 & 72 h & 0.6944 & 0.8521 & 0.773 & 0.5535 & 0.2886 \\
+\hline
+\end{tabular}%
+}
+\caption{Validation results for the best model from each experiment direction, the original MLP from the progress report and the majority-class baseline.}
+\label{tab:final}
+\end{table}
+
+\subsubsection{Selected Final Model and Performance}
+
+The final model chosen was from the L2 regularization experiments, which was the ``Paper-sized'' [512, 256, 128] architecture with Alpha = 0.5, L2 = 0.01, batch normalization, a dropout rate of 0.4 and tuned thresholds for each binary target. It had the highest combined ROC-AUC of 0.7852, highest binary ROC-AUC of 0.6948, highest LET\_IS ROC-AUC of 0.8756 and the highest binary macro F1 of 0.5581. It also performed better than the best model from the 48-hour vs 72-hour experiment even though it only used information from the first 48 hours, which fits our goal of predicting complications early. Its weakest result was the LET\_IS macro F1 of 0.2158, where the L1 model (0.2920) and the 72-hour model (0.2886) performed better. The binary macro F1 performed better than other models due to using threshold tuning which the other models didn't use. As ROC-AUC does not depend on the threshold, the selection was based on the combined ROC-AUC score, although it also performed better on several other metrics.
+
+\subsubsection{Selected Final Model Vs Baseline Model}
+
+The final model performed better than the majority-class baseline model on every ROC-AUC and macro F1 measure, improving the combined ROC-AUC from 0.5000 to 0.7852, the binary macro F1 from 0.4807 to 0.5581, and the LET\_IS macro F1 from 0.1144 to 0.2158. Therefore our selected final model beat the simple baseline.
+
+\subsubsection{Selected Final Model Vs Baseline Model}
+
+The final model also outperformed the original MLP from the progress report, which was used as a trained baseline, improving the combined ROC-AUC from 0.7290 to 0.7852 and the binary macro F1 from 0.5145 to 0.5581. This could be attributed to the changes made throughout the L2 regularization experiments. Lowering alpha from 0.7 to 0.5 and adding L2 regularization (Stage 1) helped reduce overfitting, and the larger [512, 256, 128] architecture only improved the model once batch normalization and dropout were added (Stage 4), which gave the largest increase in combined ROC-AUC. The improvement in binary macro F1 also comes partly from threshold tuning (Stage 2), which allowed the model to predict more complications instead of classifying almost every patient as ``No''.
+
+\section{Evaluation}\label{sec:evaluation}
+
+% --- Lakysha: evaluation goes here ---
+
+
+\section{Progress}\label{sec:progress}
+
+In the progress report, the plan stated was to evaluate the binary complications using precision, recall, F1-score and PR-AUC, and to look at the performance for each class of the LET\_IS target. We also planned to try L1 and L2 regularization, different architectures and potentially cross-validation to help choose the best model configuration. Another goal was to compare the 48-hour and 72-hour feature sets as suggested by the TA. The TA also mentioned exploring other models and to include all the project files with a detailed README.
+
+The majority of this plan was followed and the experiments were split into three directions which were L1 regularization, L2 regularization and the 48-hour vs 72-hour comparison. Accuracy, macro precision, macro recall, macro F1 and ROC-AUC were calculated for every target, and PR-AUC was also calculated in the L1 and L2 experiments. LET\_IS was evaluated using macro metrics during the experiments, and the performance for each LET\_IS class is examined for the final model in the Error Analysis section.
+
+However, some parts of the plan did change. Originally validation loss was used to compare models, but since the validation loss changes with Alpha and the regularization strength, which was a major experiment point, it was not a great comparison metric. Instead we used combined validation ROC-AUC. Threshold tuning was also a new addition after the first L2 experiment only made 13 positive predictions across the 11 binary targets at the default threshold of 0.5, even though the ROC-AUC values were above 0.5. Tuning the threshold for each target increased the mean binary macro F1 from 0.490 to 0.561. Batch normalization and dropout were also explored, especially after looking at the \citet{makhmudov2025} paper more closely.
+
+Instead of trying completely different types of models, we focused on different MLP architectures since the main setup for this problem is the multitask prediction for all 12 outcomes. Cross-validation was also not used, and the fixed 70/15/15 split was kept so all three directions could be compared on the same validation set, along with the fact that there are a small number of positive classifications for complications across the dataset. Splitting them across fold might result in worse performance. All models used the same random seed of 42 so the results are consistent and can be reproduced. Finally, as suggested by the TA, all the notebooks, results and preprocessed data are included with the submission along with an updated README that describes each file.
+
+
+\section{Error Analysis}\label{sec:error}
+
+% --- Anaum: error analysis goes here ---
 
 \iffalse
 \section{Template Notes}
@@ -296,15 +448,17 @@ This an example cross-reference to Equation~\ref{eq:example}. You can also write
 % \section*{Limitations}
 \fi
 
+
+
 \section*{Team Contributions}
 
-Bhavya Patel worked on intial data analysis and the data preprocessing. She wrote sections: "Dataset" and "Feedback and Plans".
-Anaum Sajjad worked on the model implementation. She wrote the sections: "Features", "Implementation", and "Results". Lakysha Moonemalle worked on the baseline implementation. She wrote the sections: Introduction, Related work and Evaluation Strategy.  
-% Bibliography entries for the entire Anthology, followed by custom entries
-%\bibliography{custom,anthology-overleaf-1,anthology-overleaf-2}
+Bhavya Patel worked on the data preprocessing and the L2 regularization experiments, and selected the final model. She wrote the sections: ``Dataset'' (from the progress report), ``Implementation'' (including the L2 Regularization Experiments and Final Model Selection) and ``Progress''.
 
-\section*{AI disclosure}
-ChatGPT was used by all the members of the group for boilerplate code snippets and helping with tough to determine decisions. We used 20 prompts which resulted in  86.4g of C02 emissions?
+\section*{AI Disclosure}
+
+% --- AI disclosure goes here ---
+
+
 
 % Custom bibliography entries only
 \bibliography{custom}

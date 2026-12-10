@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  9 DEC 2026 23:47
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  10 DEC 2026 01:28
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -396,14 +396,7 @@ LaTeX Info: Redefining \] on input line 2951.
 ef
 File: l3backend-pdftex.def 2025-10-09 L3 backend support: PDF output (pdfTeX)
 \l__color_backend_stack_int=\count318
-) (./main.aux
-
-LaTeX Warning: Label `fig:model_architecture' multiply defined.
-
-
-LaTeX Warning: Label `fig:model_architecture' multiply defined.
-
-)
+) (./main.aux)
 \openout1 = `main.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 73.
@@ -424,7 +417,8 @@ LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 73.
 LaTeX Font Info:    ... okay on input line 73.
 LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 73.
 LaTeX Font Info:    ... okay on input line 73.
- (/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+
+(/usr/local/texlive/2026basic/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
 [Loading MPS to PDF converter (version 2006.09.02).]
 \scratchcounter=\count319
 \scratchdimen=\dimen181
@@ -545,13 +539,6 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             `zi4' (encoding: T1).
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
-LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 102.
-
-Underfull \hbox (badness 1983) in paragraph at lines 102--103
-\T1/ptm/m/n/10.95 (+20) of hos-pi-tal-iza-tion (\T1/zi4/m/n/10.95 R_AB_3_n\T1/p
-tm/m/n/10.95 (+20) , \T1/zi4/m/n/10.95 NA_R_3_n\T1/ptm/m/n/10.95 (+20) , and
- []
 
 [1{/usr/local/texlive/2026basic/texmf-var/fonts/map/pdftex/updmap/pdftex.map}{/
 usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc}{/usr/local/
@@ -560,56 +547,109 @@ texlive/2026basic/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}
 
 
 ]
+LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
+(Font)              scaled to size 10.95pt on input line 101.
 
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 128.
+Underfull \hbox (badness 1983) in paragraph at lines 101--102
+\T1/ptm/m/n/10.95 (+20) of hos-pi-tal-iza-tion (\T1/zi4/m/n/10.95 R_AB_3_n\T1/p
+tm/m/n/10.95 (+20) , \T1/zi4/m/n/10.95 NA_R_3_n\T1/ptm/m/n/10.95 (+20) , and
+ []
 
-[2]
 
-Package hyperref Warning: Difference (2) between bookmark levels is greater 
-(hyperref)                than one, level fixed on input line 176.
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
-<graphs/Full-weight_graph.png, id=86, 795.97375pt x 493.845pt>
-File: graphs/Full-weight_graph.png Graphic file (type png)
-<use graphs/Full-weight_graph.png>
-Package pdftex.def Info: graphs/Full-weight_graph.png  used on input line 182.
-(pdftex.def)             Requested size: 136.57462pt x 84.72868pt.
-<graphs/Square-root_graph.png, id=88, 793.96625pt x 489.83pt>
-File: graphs/Square-root_graph.png Graphic file (type png)
-<use graphs/Square-root_graph.png>
-Package pdftex.def Info: graphs/Square-root_graph.png  used on input line 189.
-(pdftex.def)             Requested size: 136.57462pt x 84.25659pt.
-<graphs/Intermediate_graph.png, id=89, 794.97pt x 487.8225pt>
-File: graphs/Intermediate_graph.png Graphic file (type png)
-<use graphs/Intermediate_graph.png>
-Package pdftex.def Info: graphs/Intermediate_graph.png  used on input line 196.
+ [2]
+[3] [4]
+<graphs/l2_stage1_grid.png, id=161, 1885.0425pt x 636.3775pt>
+File: graphs/l2_stage1_grid.png Graphic file (type png)
+<use graphs/l2_stage1_grid.png>
+Package pdftex.def Info: graphs/l2_stage1_grid.png  used on input line 220.
+(pdftex.def)             Requested size: 219.08614pt x 73.95384pt.
+<graphs/l2_stage1_summary.png, id=162, 1098.1025pt x 536.0025pt>
+File: graphs/l2_stage1_summary.png Graphic file (type png)
+<use graphs/l2_stage1_summary.png>
+Package pdftex.def Info: graphs/l2_stage1_summary.png  used on input line 227.
+(pdftex.def)             Requested size: 219.08614pt x 106.93687pt.
+<graphs/l2_stage1_loss.png, id=163, 792.9625pt x 491.8375pt>
+File: graphs/l2_stage1_loss.png Graphic file (type png)
+<use graphs/l2_stage1_loss.png>
+Package pdftex.def Info: graphs/l2_stage1_loss.png  used on input line 234.
+(pdftex.def)             Requested size: 219.08614pt x 135.88988pt.
+ [5 <./graphs/l2_stage1_grid.png (PNG copy)> <./graphs/l2_stage1_summary.png (P
+NG copy)> <./graphs/l2_stage1_loss.png (PNG copy)>]
+<graphs/l2_stage2_thresholds.png, id=175, 417.56pt x 459.7175pt>
+File: graphs/l2_stage2_thresholds.png Graphic file (type png)
+<use graphs/l2_stage2_thresholds.png>
+Package pdftex.def Info: graphs/l2_stage2_thresholds.png  used on input line 24
+9.
+(pdftex.def)             Requested size: 131.45302pt x 144.7276pt.
 
-(pdftex.def)             Requested size: 136.57462pt x 83.80707pt.
-[3 <./graphs/Full-weight_graph.png>]
-Underfull \vbox (badness 7685) has occurred while \output is active []
+Underfull \vbox (badness 10000) has occurred while \output is active []
 
- [4 <./graphs/Square-root_graph.png> <./graphs/Intermediate_graph.png>] (./main
-.bbl)
-[5] (./main.aux)
+<graphs/l2_stage2_positives.png, id=176, 646.415pt x 471.7625pt>
+File: graphs/l2_stage2_positives.png Graphic file (type png)
+<use graphs/l2_stage2_positives.png>
+Package pdftex.def Info: graphs/l2_stage2_positives.png  used on input line 256
+.
+(pdftex.def)             Requested size: 219.08614pt x 159.89322pt.
+<graphs/l2_stage2_summary.png, id=177, 949.5475pt x 505.89pt>
+File: graphs/l2_stage2_summary.png Graphic file (type png)
+<use graphs/l2_stage2_summary.png>
+Package pdftex.def Info: graphs/l2_stage2_summary.png  used on input line 263.
+(pdftex.def)             Requested size: 219.08614pt x 116.72276pt.
+ [6 <./graphs/l2_stage2_thresholds.png (PNG copy)> <./graphs/l2_stage2_positive
+s.png (PNG copy)> <./graphs/l2_stage2_summary.png (PNG copy)>]
+<graphs/l2_stage3_grid.png, id=189, 1832.8475pt x 911.405pt>
+File: graphs/l2_stage3_grid.png Graphic file (type png)
+<use graphs/l2_stage3_grid.png>
+Package pdftex.def Info: graphs/l2_stage3_grid.png  used on input line 276.
+(pdftex.def)             Requested size: 219.08614pt x 108.93275pt.
+<graphs/l2_stage3_summary.png, id=190, 945.5325pt x 507.8975pt>
+File: graphs/l2_stage3_summary.png Graphic file (type png)
+<use graphs/l2_stage3_summary.png>
+Package pdftex.def Info: graphs/l2_stage3_summary.png  used on input line 283.
+(pdftex.def)             Requested size: 219.08614pt x 117.68195pt.
+
+Underfull \hbox (badness 1038) in paragraph at lines 290--291
+\T1/ptm/b/n/10.95 (+20) Func-tions, L2 Reg-u-lar-iza-tion, Ar-chi-tec-ture,
+ []
+
+
+Underfull \vbox (badness 3019) has occurred while \output is active []
+
+<graphs/l2_stage4_grid.png, id=191, 1850.915pt x 911.405pt>
+File: graphs/l2_stage4_grid.png Graphic file (type png)
+<use graphs/l2_stage4_grid.png>
+Package pdftex.def Info: graphs/l2_stage4_grid.png  used on input line 302.
+(pdftex.def)             Requested size: 219.08614pt x 107.87584pt.
+
+Underfull \vbox (badness 10000) has occurred while \output is active []
+
+ [7 <./graphs/l2_stage3_grid.png (PNG copy)> <./graphs/l2_stage3_summary.png (P
+NG copy)>]
+<graphs/l2_stage4_loss.png, id=200, 791.95876pt x 491.8375pt>
+File: graphs/l2_stage4_loss.png Graphic file (type png)
+<use graphs/l2_stage4_loss.png>
+Package pdftex.def Info: graphs/l2_stage4_loss.png  used on input line 309.
+(pdftex.def)             Requested size: 219.08614pt x 136.055pt.
+
+[8 <./graphs/l2_stage4_grid.png (PNG copy)> <./graphs/l2_stage4_loss.png (PNG c
+opy)>] (./main.bbl) [9] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
-
-
-LaTeX Warning: There were multiply-defined labels.
-
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 068D34A925E1A26BAF827634E13A1D95;2551.
+(rerunfilecheck)             Checksum: ECECC677B2AF991FB1352272085C92F5;4249.
  ) 
 Here is how much of TeX's memory you used:
- 14843 strings out of 469006
- 237120 string characters out of 5454814
- 694539 words of memory out of 5000000
- 43104 multiletter control sequences out of 15000+600000
- 666462 words of font info for 208 fonts, out of 8000000 for 9000
+ 14987 strings out of 469006
+ 240055 string characters out of 5454814
+ 697562 words of memory out of 5000000
+ 43194 multiletter control sequences out of 15000+600000
+ 667711 words of font info for 226 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
- 90i,10n,93p,1537b,478s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 90i,10n,93p,1735b,474s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/inconsolata/Incon
 solata-zi4r.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/ams
 fonts/cm/cmex10.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/public
@@ -621,10 +661,10 @@ type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fo
 nts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
 ype1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (5 pages, 591718 bytes).
+Output written on main.pdf (9 pages, 1362178 bytes).
 PDF statistics:
- 205 PDF objects out of 1000 (max. 8388607)
- 170 compressed objects within 2 object streams
- 37 named destinations out of 1000 (max. 500000)
- 38040 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 310 PDF objects out of 1000 (max. 8388607)
+ 266 compressed objects within 3 object streams
+ 65 named destinations out of 1000 (max. 500000)
+ 38139 words of extra memory for PDF output out of 42996 (max. 10000000)
 

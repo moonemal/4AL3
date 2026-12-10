@@ -1,4 +1,4 @@
-\begin{thebibliography}{5}
+\begin{thebibliography}{6}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Caruana(1997)}]{caruana1997}
@@ -34,5 +34,14 @@ F.~Makhmudov, N.~Ravshanov, D.~Akhmedov, O.~Pekos, D.~Turimov, and Y.-I. Cho.
   myocardial infarction complications and outcomes with deep learning}.
 \newblock \emph{Eskişehir Technical University Journal of Science and
   Technology A - Applied Sciences and Engineering}, 23(2):184--194.
+
+\bibitem[{Zhou and Liu(2006)}]{zhou2006}
+Zhi-Hua Zhou and Xu-Ying Liu. 2006.
+\newblock \href
+  {https://sci2s.ugr.es/keel/pdf/algorithm/articulo/2006%20-%20IEEE_TKDE%20-%20Zhou_Liu.pdf}
+  {Training cost-sensitive neural networks with methods addressing the class
+  imbalance problem}.
+\newblock \emph{IEEE Transactions on Knowledge and Data Engineering},
+  18(1):63--77.
 
 \end{thebibliography}
