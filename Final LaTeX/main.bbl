@@ -1,0 +1,38 @@
+\begin{thebibliography}{5}
+\providecommand{\natexlab}[1]{#1}
+
+\bibitem[{Caruana(1997)}]{caruana1997}
+Rich Caruana. 1997.
+\newblock \href {https://doi.org/10.1023/A:1007379606734} {Multitask learning}.
+\newblock \emph{Machine Learning}, 28:41--75.
+
+\bibitem[{Golovenkin et~al.(2020)Golovenkin, Shulman, Rossiev, Shesternya,
+  Nikulina, Orlova, and Voino-Yasenetsky}]{golovenkin2020}
+Sergey Golovenkin, Vladimir Shulman, Dmitry Rossiev, Pavel Shesternya, Svetlana
+  Nikulina, Yulia Orlova, and Vasily Voino-Yasenetsky. 2020.
+\newblock \href {https://doi.org/10.24432/C53P5M} {Myocardial infarction
+  complications}.
+
+\bibitem[{Kwon et~al.(2019)}]{kwon2019}
+Joon-myoung Kwon and 1 others. 2019.
+\newblock \href {https://doi.org/10.1371/journal.pone.0224502}
+  {Deep-learning-based risk stratification for mortality of patients with acute
+  myocardial infarction}.
+\newblock \emph{PLOS ONE}, 14(10):e0224502.
+
+\bibitem[{Makhmudov et~al.(2025)Makhmudov, Ravshanov, Akhmedov, Pekos, Turimov,
+  and Cho}]{makhmudov2025}
+F.~Makhmudov, N.~Ravshanov, D.~Akhmedov, O.~Pekos, D.~Turimov, and Y.-I. Cho.
+  2025.
+\newblock \href {https://doi.org/10.3390/bioengineering12050520} {A multitask
+  deep learning model for predicting myocardial infarction complications}.
+\newblock \emph{Bioengineering}, 12(5):520.
+
+\bibitem[{Yavru and Yılmaz~Gündüz(2022)}]{yavru2022}
+İ.~B. Yavru and S.~Yılmaz~Gündüz. 2022.
+\newblock \href {https://doi.org/10.18038/estubtda.1056821} {Predicting
+  myocardial infarction complications and outcomes with deep learning}.
+\newblock \emph{Eskişehir Technical University Journal of Science and
+  Technology A - Applied Sciences and Engineering}, 23(2):184--194.
+
+\end{thebibliography}
