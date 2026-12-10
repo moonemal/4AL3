@@ -71,6 +71,7 @@
 %}
 
 \begin{document}
+\raggedbottom
 \maketitle
 % \begin{abstract}
 % \end{abstract}
@@ -78,7 +79,7 @@
 
 \section{Introduction}
 
-Myocardial Infarction, commonly known as a heart attack, may lead to complications and other outcomes. There is a need to be attentive to the early identification of vulnerable patients who may develop complications. It could be incredibly difficult to track how vulnerable someone is to complications because there are other underlying causes such as age, race, medical history, symptoms, and clinical measurements. We use the Myocardial Infarction Complications dataset from the UCI Machine Learning Repository. This dataset contains 1,700 patient records, 111 input features, and 12 outcome variables \citep{golovenkin2020}. The prediction task contains 11 binary complications and 1 eight-class categorical outcome. Our model focuses on the clinical information available after 48 hours. After dropping additional columns and preprocessing the feature count will drop to 107 allowing us to investigate trade-offs between earlier prediction and predictive performance.
+Myocardial Infarction, commonly known as a heart attack, may lead to complications and other outcomes. There is a need to be attentive to the early identification of vulnerable patients who may develop complications. It could be incredibly difficult to track how vulnerable someone is to complications because there are other underlying causes such as age, race, medical history, symptoms, and clinical measurements. We use the Myocardial Infarction Complications dataset from the UCI Machine Learning Repository. This dataset contains 1700 patient records, 111 input features, and 12 outcome variables \citep{golovenkin2020}. The prediction task contains 11 binary complications and 1 eight-class categorical outcome. Our model focuses on the clinical information available within the first 48 hours of hospitalization. After dropping additional columns and preprocessing the feature count will drop to 107 allowing us to investigate trade-offs between earlier prediction and predictive performance.
 
 \section{Related Work}
 
@@ -86,7 +87,7 @@ Some related papers were referenced for inspiration throughout our many experime
 
 \paragraph{\citet{makhmudov2025}}
 
-This paper proposed a multitask deep learning model for the same dataset using all 111 clinical features, which is the information available when patients are hospitalized for up to 72 hours. They used three shared hidden layers [512,256,128] with batch normalization and a dropout rate of 0.4. They also used oversampling for the minority classes. This inspired our group to try deeper and wider architectural configurations for the model. It directly influenced the direction of our L2 regularization experiments, as it led us to explore larger network architectures as well as batch normalization and dropout. Through the iterative experimentation process which is described in section~\ref{sec:l2}, the best L2 regularization configuration ended up using the same architecture, batch normalization and dropout rate as their model, however some of the activation functions were different and data preprocessing approaches were also different. Unlike their approach, we did not experiment with oversampling the minority classes and instead opted to use class-weighted loss functions. This decision was made as we had to deal with 12 targets including 1 8-class categorical target. This means that copying a patient that has a rare complication to try and get more positive classifications also might copy over other positive classifications of that patient. throws off the balance of the other targets in the training set, especially with only 1190 patients in our training set. Therefore, instead of trying to balance this, we decided to try and handle the class imbalance using class-weighted loss functions, which gives each target its own weight without changing the data.
+This paper proposed a multitask deep learning model for the same dataset using all 111 clinical features, which is the information available when patients are hospitalized for up to 72 hours. They used three shared hidden layers [512,256,128] with batch normalization and a dropout rate of 0.4. They also used oversampling for the minority classes. This inspired our group to try deeper and wider architectural configurations for the model. It directly influenced the direction of our L2 regularization experiments, as it led us to explore larger network architectures as well as batch normalization and dropout. Through the iterative experimentation process which is described in section~\ref{sec:l2}, the best L2 regularization configuration ended up using the same architecture, batch normalization and dropout rate as their model, however some of the activation functions were different and data preprocessing approaches were also different. Unlike their approach, we did not experiment with oversampling the minority classes and instead opted to use class-weighted loss functions. This decision was made as we had to deal with 12 targets including 1 8-class categorical target. This means that copying a patient that has a rare complication to try and get more positive classifications also might copy over other positive classifications of that patient. This throws off the balance of the other targets in the training set, especially with only 1190 patients in our training set. Therefore, instead of trying to balance this, we decided to try and handle the class imbalance using class-weighted loss functions, which gives each target its own weight without changing the data.
 
 \paragraph{\citet{zhou2006}}
 
@@ -326,13 +327,13 @@ The best model from each experiment direction, along with the original MLP from 
 \resizebox{\columnwidth}{!}{%
 \begin{tabular}{llcccccc}
 \hline
-Model & Configuration & Time & Binary Roc-AUC & LET\_IS ROC-AUC & Combined ROC-AUC & Binary Macro F1 & LET\_IS Macro F1 \\
+Model & Configuration & Time & Binary ROC-AUC & LET\_IS ROC-AUC & Combined ROC-AUC & Binary Macro F1 & LET\_IS Macro F1 \\
 \hline
 Majority Baseline & N/A & 48 h & 0.5 & 0.5 & 0.5 & 0.4807 & 0.1144 \\
 Original MLP (progress report) & $\alpha$ = 0.7 & 48 h & 0.6328 & 0.8251 & 0.7290 & 0.5145 & 0.2207 \\
-L1 Best & $\alpha$ = 0.5, L1 = 0.001 & 48 h & 0.6516 & 0.8449 & 0.7483 & - & 0.2920 \\
+L1 Best & $\alpha$ = 0.5, L1 = 0.001 & 48 h & 0.6516 & 0.8449 & 0.7483 & 0.4834 & 0.2920 \\
 L2 Best & $\alpha$ = 0.5, L2 = 0.01, dropout = 0.4 & 48 h & 0.6948 & 0.8756 & 0.7852 & 0.5581 & 0.2158 \\
-42h vs 72h Best & $\alpha$ = 0.7, L2 = 0.001, dropout = 0.4 & 72 h & 0.6944 & 0.8521 & 0.773 & 0.5535 & 0.2886 \\
+48h vs 72h Best & $\alpha$ = 0.7, L2 = 0.001, dropout = 0.4 & 72 h & 0.6944 & 0.8521 & 0.773 & 0.5535 & 0.2886 \\
 \hline
 \end{tabular}%
 }
@@ -348,7 +349,7 @@ The final model chosen was from the L2 regularization experiments, which was the
 
 The final model performed better than the majority-class baseline model on every ROC-AUC and macro F1 measure, improving the combined ROC-AUC from 0.5000 to 0.7852, the binary macro F1 from 0.4807 to 0.5581, and the LET\_IS macro F1 from 0.1144 to 0.2158. Therefore our selected final model beat the simple baseline.
 
-\subsubsection{Selected Final Model Vs Baseline Model}
+\subsubsection{Selected Final Model Vs Original MLP}
 
 The final model also outperformed the original MLP from the progress report, which was used as a trained baseline, improving the combined ROC-AUC from 0.7290 to 0.7852 and the binary macro F1 from 0.5145 to 0.5581. This could be attributed to the changes made throughout the L2 regularization experiments. Lowering alpha from 0.7 to 0.5 and adding L2 regularization (Stage 1) helped reduce overfitting, and the larger [512, 256, 128] architecture only improved the model once batch normalization and dropout were added (Stage 4), which gave the largest increase in combined ROC-AUC. The improvement in binary macro F1 also comes partly from threshold tuning (Stage 2), which allowed the model to predict more complications instead of classifying almost every patient as ``No''.
 
@@ -391,7 +392,7 @@ The majority of this plan was followed and the experiments were split into three
 
 However, some parts of the plan did change. Originally validation loss was used to compare models, but since the validation loss changes with Alpha and the regularization strength, which was a major experiment point, it was not a great comparison metric. Instead we used combined validation ROC-AUC. Threshold tuning was also a new addition after the first L2 experiment only made 13 positive predictions across the 11 binary targets at the default threshold of 0.5, even though the ROC-AUC values were above 0.5. Tuning the threshold for each target increased the mean binary macro F1 from 0.490 to 0.561. Batch normalization and dropout were also explored, especially after looking at the \citet{makhmudov2025} paper more closely.
 
-Instead of trying completely different types of models, we focused on different MLP architectures since the main setup for this problem is the multitask prediction for all 12 outcomes. Cross-validation was also not used, and the fixed 70/15/15 split was kept so all three directions could be compared on the same validation set, along with the fact that there are a small number of positive classifications for complications across the dataset. Splitting them across fold might result in worse performance. All models used the same random seed of 42 so the results are consistent and can be reproduced. Finally, as suggested by the TA, all the notebooks, results and preprocessed data are included with the submission along with an updated README that describes each file.
+Instead of trying completely different types of models, we focused on different MLP architectures since the main setup for this problem is the multitask prediction for all 12 outcomes. Cross-validation was also not used, and the fixed 70/15/15 split was kept so all three directions could be compared on the same validation set, along with the fact that there are a small number of positive classifications for complications across the dataset. Splitting them across folds might result in worse performance. All models used the same random seed of 42 so the results are consistent and can be reproduced. Finally, as suggested by the TA, all the notebooks, results and preprocessed data are included with the submission along with an updated README that describes each file.
 
 
 \section{Error Analysis}\label{sec:error}
