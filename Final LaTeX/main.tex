@@ -576,6 +576,54 @@ Through a grid search of 18 different configurations, different network architec
 The 1700 patient records are divided into a 70/15/15 split. There are 1190 patient records in training, 255 patients in validation, and 255 patients in testing. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
 For training, validation and testing, iterative stratification preserved the distributions for labels across training, validation and testing. The \texttt{PREDS\_TAH} complication 14 positive cases in the training set, 
 3 in the validation set, and 3 in the test set. This is a show for that there is a significant class imbalance across the dataset.
+Table~\ref{tab:binary-dist} and Table~\ref{tab:letis-dist} show the label distributions for all targets across the three splits.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{Complication} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total} \\
+\hline
+\texttt{FIBR\_PREDS} & 119 & 26 & 25 & 170 \\
+\texttt{PREDS\_TAH} & 14 & 3 & 3 & 20 \\
+\texttt{JELUD\_TAH} & 29 & 7 & 6 & 42 \\
+\texttt{FIBR\_JELUD} & 50 & 11 & 10 & 71 \\
+\texttt{A\_V\_BLOK} & 40 & 8 & 9 & 57 \\
+\texttt{OTEK\_LANC} & 111 & 24 & 24 & 159 \\
+\texttt{RAZRIV} & 38 & 8 & 8 & 54 \\
+\texttt{DRESSLER} & 53 & 11 & 11 & 75 \\
+\texttt{ZSN} & 276 & 59 & 59 & 394 \\
+\texttt{REC\_IM} & 111 & 24 & 24 & 159 \\
+\texttt{P\_IM\_STEN} & 104 & 22 & 22 & 148 \\
+\hline
+Patients & 1190 & 255 & 255 & 1700 \\
+\hline
+\end{tabular}
+\caption{Number of positive cases for each binary complication in the training, validation and test sets.}
+\label{tab:binary-dist}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{lcccc}
+\hline
+\textbf{\texttt{LET\_IS} class} & \textbf{Train} & \textbf{Val} & \textbf{Test} & \textbf{Total} \\
+\hline
+0 & 1000 & 215 & 214 & 1429 \\
+1 & 77 & 16 & 17 & 110 \\
+2 & 13 & 3 & 2 & 18 \\
+3 & 38 & 8 & 8 & 54 \\
+4 & 16 & 3 & 4 & 23 \\
+5 & 8 & 2 & 2 & 12 \\
+6 & 19 & 4 & 4 & 27 \\
+7 & 19 & 4 & 4 & 27 \\
+\hline
+\end{tabular}
+\caption{Number of patients in each \texttt{LET\_IS} class in the training, validation and test sets.}
+\label{tab:letis-dist}
+\end{table}
 
 \subsection{Cross Validation}
 
