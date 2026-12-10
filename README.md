@@ -6,7 +6,9 @@ This project explores the prediction of myocardial infarction complications usin
 
 The objective is to predict 11 binary outcomes and one 8-class categorical outcome (LET_IS) using information available within the first 48 hours of hospitalization.
 
-We are currently investigating different class-weighting strategies to address the imbalance in the target variables but moving forwards will try different archetectures and perfrom hyperpareametr tuning. 
+We are currently investigating different class-weighting strategies to address the imbalance in the target variables but moving forwards will try different archetectures and perform hyperparameter tuning. 
+
+For all files, please run them from top to bottom(run all).
 
 
 ## Repository Structure
@@ -25,6 +27,14 @@ We are currently investigating different class-weighting strategies to address t
 | `intermediate_weighting.csv` | Evaluation results for the intermediate weighting model. |
 | `preprocessed_data/` | Directory containing the six preprocessed files used by the model notebooks. Can use to look at what preprocessed data looks like. |
  | `Proposal LaTeX/` | Contains the LaTeX source files, bibliography and style files, images of graphs, and compiled project report. CONTAINS THE FINAL PROJECT PROGRESS PDF REPORT. |
+### L1 Regularization Experiments
+
+The L1 regularization experiments were conducted in two stages to investigate whether introducing an absolute weight penalty improves model generalization and predictive performance.
+
+| File | Description |
+|---|---|
+| `fourth_model_implementation_L1.ipynb` | Implements the L1-regularized multi-task MLP and performs a grid search over class-weighting exponents and L1 regularization strengths. Includes training and validation loss graphs, ROC curves, confusion matrix statistics, actual versus predicted class distributions, and evaluation metrics. Ranks all 12 experimental configurations using combined validation ROC-AUC. |
+| `l1_regularization.csv` | Stores the validation evaluation metrics for the initial L1-regularized intermediate-weighted MLP, including accuracy, macro precision, macro recall, macro F1, and ROC-AUC. |
 
 ### L2_Regularization_Experiments/
 
@@ -40,6 +50,16 @@ The L2 regularization experiments were done in four stages. Each notebook uses t
 | `l2_architecture_tuned_thresholds.csv` | Validation results for the best architecture from Stage 3. |
 | `l2_bn_dropout_experiments.ipynb` | Stage 4: Grid search over architecture (Current, Wide, Paper-sized), batch normalization (on/off) and dropout (0.0, 0.2, 0.4) with alpha = 0.5, L2 = 0.01 and tuned thresholds. Contains the final model configuration. |
 | `l2_bn_dropout_tuned_thresholds.csv` | Validation results for the final model (Paper-sized [512, 256, 128], batch normalization, dropout 0.4, alpha = 0.5, L2 = 0.01). |
+
+### Running the L2 Regularization Experiments
+
+Before running the L2 regularization experiments, run `data_preprocessing_actual.ipynb` to generate the required datasets in `preprocessed_data/`.
+
+Navigate to `L2_Regularization_Experiments/` and run the following notebooks from top to bottom
+
+The final notebook, `l2_final_model.ipynb`, trains the selected model configuration using a random seed of 42, the Adam optimizer, a learning rate of 0.001, a batch size of 32, and a maximum of 50 epochs with early stopping and a patience of 5.
+The final evaluation results are exported to `l2_final_test_metrics.csv`.
+.
 
 ### 48H_72H_Experiment/
 
