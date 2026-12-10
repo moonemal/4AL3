@@ -83,11 +83,13 @@ Myocardial Infarction, commonly known as a heart attack, may lead to complicatio
 
 \section{Related Work}
 
-Some related papers were referenced for inspiration throughout our many experiments and final model.
+Some related papers were referenced for inspiration throughout our many experiments and final model. There are several references to the experiments in papers we looked at for L1 regularization.
 
 \paragraph{\citet{makhmudov2025}}
 
-This paper proposed a multitask deep learning model for the same dataset using all 111 clinical features, which is the information available when patients are hospitalized for up to 72 hours. They used three shared hidden layers [512,256,128] with batch normalization and a dropout rate of 0.4. They also used oversampling for the minority classes. This inspired our group to try deeper and wider architectural configurations for the model. It directly influenced the direction of our L2 regularization experiments, as it led us to explore larger network architectures as well as batch normalization and dropout. Through the iterative experimentation process which is described in section~\ref{sec:l2}, the best L2 regularization configuration ended up using the same architecture, batch normalization and dropout rate as their model, however some of the activation functions were different and data preprocessing approaches were also different. Unlike their approach, we did not experiment with oversampling the minority classes and instead opted to use class-weighted loss functions. This decision was made as we had to deal with 12 targets including 1 8-class categorical target. This means that copying a patient that has a rare complication to try and get more positive classifications also might copy over other positive classifications of that patient. This throws off the balance of the other targets in the training set, especially with only 1190 patients in our training set. Therefore, instead of trying to balance this, we decided to try and handle the class imbalance using class-weighted loss functions, which gives each target its own weight without changing the data.
+This paper proposed a multitask deep learning model for the same dataset using all 111 clinical features, which is the information available when patients are hospitalized for up to 72 hours. In our report, we predict 11 binary complications and 1 eight-class categorical outcome, just like the experiments in this paper. Unlike their research using clinical information available within 72 hours, our model also looks more closely at the first 48 hours of hospitalization.
+
+They used three shared hidden layers [512,256,128] with batch normalization and a dropout rate of 0.4. They also used oversampling for the minority classes. This inspired our group to try deeper and wider architectural configurations for the model. It directly influenced the direction of our L2 regularization experiments, as it led us to explore larger network architectures as well as batch normalization and dropout. Through the iterative experimentation process which is described in section~\ref{sec:l2}, the best L2 regularization configuration ended up using the same architecture, batch normalization and dropout rate as their model, however some of the activation functions were different and data preprocessing approaches were also different. Unlike their approach, we did not experiment with oversampling the minority classes and instead opted to use class-weighted loss functions. This decision was made as we had to deal with 12 targets including 1 8-class categorical target. This means that copying a patient that has a rare complication to try and get more positive classifications also might copy over other positive classifications of that patient. This throws off the balance of the other targets in the training set, especially with only 1190 patients in our training set. Therefore, instead of trying to balance this, we decided to try and handle the class imbalance using class-weighted loss functions, which gives each target its own weight without changing the data.
 
 This paper was also used to obtain the model architecture for the experiment comparing the progress report MLP and the research paper-inspired MLP. Furthermore, it was used to identify potential future improvements that could address the limitations identified through error analysis. Alternative class imbalance handling techniques, such as minority-class oversampling, could be investigated. The feature importance analysis presented in the paper could also be extended to examine complication-specific clinical characteristics.
 
@@ -97,18 +99,15 @@ This paper looked at ways to handle class imbalance for training neural networks
 
 \paragraph{\citet{caruana1997}}
 
+Caruana introduced multi-task learning, motivating the use of shared hidden layers to learn representations across prediction tasks. This also provides motivation for the multi-task MLP used throughout our L1 regularization experiments, described in Section~\ref{sec:l1}.
 
 This paper provides a theoretical foundation for the multitask architecture and explains how related tasks can be learned simultaneously, shared representations can improve generalization, and neural networks can discover relationships between tasks during training. The current architecture applies this principle through its shared hidden layers. For future improvements that could be investigated to address one of the limitations identified through error analysis, this approach could be improved by introducing task-specific hidden layers or explicitly modelling relationships between complications.
 
-
 \paragraph{\citet{yavru2022}}
-
 
 This paper encountered a problem very similar to this model's problem of high overall accuracy but poor sensitivity. The researchers conducted experiments using the original dataset and an augmented dataset, in which positive instances were duplicated to increase their representation. The paper demonstrated that augmenting positive instances within the same myocardial infarction dataset substantially improved sensitivity, although overall accuracy and specificity decreased. Therefore, similar sampling techniques could be investigated to address the high false negative rates observed in the final MLP.
 
-
 \paragraph{\citet{Ojeda2023}}
-
 
 This paper investigates and compares various probability calibration techniques to improve the reliability of probability estimates generated by statistical and machine learning models. Through simulation experiments, logistic calibration and beta calibration demonstrated consistently strong performance. Given the high-confidence incorrect predictions identified during error analysis, probability calibration could be investigated to improve the reliability of the final MLP's predicted probability estimates. Although the paper primarily focuses on binary classification, it provides motivation for exploring calibration techniques applicable to multiclass classification.
 
@@ -221,7 +220,139 @@ For the L1 and L2 regularization experiments, certain design choices were made t
 
 \subsubsection{L1 Regularization Experiments}\label{sec:l1}
 
-% --- Lakysha: L1 regularization experiments go here ---
+The experiments use a multi-task MLP to investigate whether 
+introducing an absolute weight penalty improves model 
+generalization and predictive performance. Signs of overfitting 
+were observed in the weighted models. L1 regularization 
+penalizes the absolute values of the model weights, encouraging 
+sparsity within the network. The training setup remains 
+consistent with the original models presented in the progress 
+report.
+
+The loss function consists of weighted binary cross-entropy 
+for the 11 binary complications, weighted sparse categorical 
+cross-entropy for \texttt{LET\_IS}, and the L1 regularization 
+penalty. L1 regularization is applied to the kernel weights 
+of both the hidden and output layers. The Adam optimizer uses 
+a learning rate of 0.001 and a batch size of 32. The model is 
+trained for a maximum of 50 epochs, with the model weights 
+corresponding to the lowest validation loss restored.
+
+Validation loss is not used as the primary metric for 
+comparing hyperparameter configurations. Instead, the 
+combined validation ROC-AUC is used, calculated by assigning 
+equal weights to the mean ROC-AUC of the 11 binary complications 
+and the macro ROC-AUC of \texttt{LET\_IS}.
+
+Additional metrics, including F1-score, precision, recall, 
+macro F1-score, and accuracy, are calculated to provide further 
+insight into model performance. Although ROC-AUC is independent 
+of a fixed classification threshold, its estimates may be 
+affected by the limited number of positive cases in the 
+validation dataset.
+
+\paragraph{Stage 1: Introducing L1 Regularization}
+
+The initial experiment introduced L1 regularization to the 
+intermediate weighted model from the progress report. The 
+original network architecture of [64, 32] was maintained, 
+with a class-weighting parameter of $\alpha = 0.7$ and an L1 
+regularization strength of 0.0001. These parameters were 
+selected to investigate the impact of introducing regularization 
+while maintaining the existing class-weighting strategy and 
+network architecture.
+
+The model stopped training after 14 epochs, achieving the 
+lowest validation loss of 2.0664 at epoch 9. The validation 
+loss decreased from 2.3454 to 2.1160, while the training loss 
+decreased from 2.4983 to 1.3700. After epoch 9, the validation 
+loss began to increase while the training loss continued to 
+decrease, indicating that signs of overfitting remained despite 
+the selected L1 regularization strength of 0.0001.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/L1_Loss.png}
+    \caption{Training and validation loss for the L1-regularized 
+    intermediate weighted MLP.}
+    \label{fig:l1-stage1-loss}
+\end{figure}
+
+In this graph it is quite clear that the training loss had a 
+decrease going from 2.4983 to 1.3700 while validation reached 
+the lowest value of 2.0664 at epoch 9. Validation loss had a 
+gradual increase while training loss continued decreasing, 
+showing that there could be overfitting. L1 regularization 
+was introduced to encourage sparsity and improve the model; 
+the selected regularization strength of 0.0001 was not enough 
+to prevent overfitting. Early stopping ended the training 
+after 14 epochs, restoring the model weights matching the 
+lowest validation loss.
+
+The L1 model achieved a mean binary macro F1-score of 0.5124, 
+compared to the majority-class baseline score of 0.4807 and 
+the original intermediate weighted model score of 0.5153. 
+Although the model outperformed the majority-class baseline, 
+it performed slightly worse than the unregularized intermediate 
+weighted model. For the \texttt{LET\_IS} target, the model 
+achieved a macro F1-score of 0.2211, demonstrating an improvement 
+over the original baseline score of 0.1144. However, the 
+accuracy decreased from the baseline accuracy of 84.31\% 
+to 81.18\%.
+
+Across the 11 binary targets, the model generated 50 positive 
+predictions, of which only 12 were true positives. With 203 
+actual positive instances in the validation dataset, the model 
+continued to struggle with identifying minority-class 
+complications using the default classification threshold of 0.5.
+
+Looking at the direct comparison:
+
+\begin{table}[H]
+    \centering
+    \resizebox{\columnwidth}{!}{%
+    \begin{tabular}{lcc}
+        \hline
+        \textbf{Evaluation} & \textbf{Baseline} & \textbf{L1 model} \\
+        \hline
+        Binary Mean Macro F1 & 0.4807 & 0.5124 \\
+        Binary Mean F1 (positive) & 0.0000 & 0.0692 \\
+        Binary Mean Accuracy & 0.9276 & 0.9183 \\
+        LET\_IS Macro F1 & 0.1144 & 0.2211 \\
+        LET\_IS Accuracy & 0.8431 & 0.8118 \\
+        \hline
+    \end{tabular}%
+    }
+    \caption{Comparison of baseline and L1 model performance.}
+    \label{tab:l1-stage1-comparison}
+\end{table}
+
+\paragraph{Stage 2: Experimenting with Weighted Loss functions 
+and L1 regularization strengths}
+
+Following initial L1 regularization experiment, grid search 
+implemented to investigate relationship between class-weighting 
+strength and L1 regularization. [64, 32] architecture maintained 
+to isolate effects of these hyperparameters.
+
+By grid search there are parameter values:
+
+\begin{itemize}
+    \item Alpha = [0.5, 0.7, 1.0]
+    \item L1 strength = [0, 0.001, 0.001, 0.01]
+\end{itemize}
+
+Results in 12 different model configurations. L1 regularization 
+strength of zero provides an unregularized to be evaluated 
+independently of changes in class weighting.
+
+Each config is evaluated using a mean positive class F1-score, 
+mean binary ROC-AUC score, mean binary average precision, 
+\texttt{LET\_IS} macro F1, \texttt{LET\_IS} macro ROC-AUC, 
+\texttt{LET\_IS} accuracy, and combined ROC-AUC. From this the 
+config with highest combined validation ROC-AUC score is 
+selected as best performing,
+
 
 \subsubsection{L2 Regularization Experiments}\label{sec:l2}
 
@@ -461,6 +592,15 @@ The metrics that were introduced during the progress report stage provided a use
 Looking at an example: architecture experiments, the selected configuration achieved \texttt{LET\_IS} validation accuracy of 80.39\%, the macro F1-score of 0.2158. The mean positive class F1-score was 0.0455 at the default classification threshold of 0.5.
 
 Greater emphasis was placed on macro F1, ROC-AUC, PR-AUC, and the confusion matrix analysis. A more comprehensive understanding was formed from the model's ability to identify potential complications
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\columnwidth]{graphs/table_eval.png}
+    \caption{Metrics for the L2 regularization}
+    \label{fig:Table for evaluation}
+\end{figure}
+
+As mentioned, and as can be seen in the table, a mean binary accuracy of 83.49, a macro F1-score of 0.5193, and a ROC-AUC of 0.6399 were achieved. PREDS_TAH had an accuracy of 98.82%, a macro F1-score of 0.4970, and a macro recall of 0.5. LET_IS had an accuracy of 74.90%, but a lower F1-score of 0.2094; this indicates that there are issues with the classification of outcomes across the categories. Looking at the table, it is clear that FIBR_JELUD had the highest ROC-AUC among the binary complications at 0.8502, which shows stronger nonlinear performance. Incorporating macro F1, ROC-AUC, PR-AUC, and the confusion matrix is pivotal to understanding the model's performance.
+
 \section{Progress}\label{sec:progress}
 
 In the progress report, the plan stated was to evaluate the binary complications using precision, recall, F1-score and PR-AUC, and to look at the performance for each class of the LET\_IS target. We also planned to try L1 and L2 regularization, different architectures and potentially cross-validation to help choose the best model configuration. Another goal was to compare the 48-hour and 72-hour feature sets as suggested by the TA. The TA also mentioned exploring other models and to include all the project files with a detailed README.
@@ -678,11 +818,13 @@ This an example cross-reference to Equation~\ref{eq:example}. You can also write
 Anaum Sajjad worked on the initial progress report model implementations, and the 48h vs 72h model experimentations and the error analysis code. She wrote the sections: ``Implementation'' (from the progress report), ``48h vs 72h experiment sections'' and the ``Error Analysis'' sections.
 
 Bhavya Patel worked on the data preprocessing and the L2 regularization experiments, and selected the final model. She wrote the sections: ``Dataset'' (from the progress report), updating the implementation sections from the progress report, the ``L2 Regularization Experiments'' section, ``Final Model Selection'' section and ``Progress''.
+
+Lakysha Moonemalle worked on the L1 regularization experiments, Baseline model, and wrote out sections "Introduction" (from the progress report), updated the implementation section and did the "Evaluation" Section
+
+Any sections that were not listed above were worked on collectively by all members 
 \section*{AI Disclosure}
-
 % --- AI disclosure goes here ---
-
-
+ChatGPT was used by all the members of the group for boilerplate code snippets and helping with tough to determine decisions. We used 20 prompts which resulted in 172.8g of C02 emissions.
 
 % Custom bibliography entries only
 \bibliography{custom}

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  10 DEC 2026 13:53
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  10 DEC 2026 14:29
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -540,7 +540,17 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 1067) in paragraph at lines 92--93
+Underfull \hbox (badness 10000) in paragraph at lines 92--93
+[]\T1/ptm/m/n/10.95 (+20) They used three shared hid-den lay-ers
+ []
+
+
+Underfull \hbox (badness 4084) in paragraph at lines 92--93
+\T1/ptm/m/n/10.95 (+20) [512,256,128] with batch nor-mal-iza-tion and
+ []
+
+
+Underfull \hbox (badness 1067) in paragraph at lines 94--95
 \T1/ptm/m/n/10.95 (+20) progress re-port MLP and the re-search paper-
  []
 
@@ -551,203 +561,242 @@ texlive/2026basic/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc}
 
 
 ]
-Underfull \hbox (badness 1158) in paragraph at lines 113--114
+Underfull \hbox (badness 1158) in paragraph at lines 112--113
  [][][]\T1/ptm/b/n/10.95 (+20) Ojeda et al.[][] ([][]2023[][])[] \T1/ptm/m/n/10
 .95 (+20) This pa-per in-ves-ti-gates
  []
 
 LaTeX Font Info:    Font shape `T1/zi4/m/n' will be
-(Font)              scaled to size 10.95pt on input line 121.
+(Font)              scaled to size 10.95pt on input line 120.
 
-Underfull \hbox (badness 1983) in paragraph at lines 121--122
+Underfull \hbox (badness 1983) in paragraph at lines 120--121
 \T1/ptm/m/n/10.95 (+20) of hos-pi-tal-iza-tion (\T1/zi4/m/n/10.95 R_AB_3_n\T1/p
 tm/m/n/10.95 (+20) , \T1/zi4/m/n/10.95 NA_R_3_n\T1/ptm/m/n/10.95 (+20) , and
  []
 
-[2] [3] [4] [5]
-<graphs/l2_stage1_grid.png, id=194, 1885.0425pt x 636.3775pt>
+[2] [3] [4]
+Underfull \hbox (badness 1360) in paragraph at lines 232--240
+[]\T1/ptm/m/n/10.95 (+20) The loss func-tion con-sists of weighted bi-
+ []
+
+[5]
+<graphs/L1_Loss.png, id=193, 609.27625pt x 379.4175pt>
+File: graphs/L1_Loss.png Graphic file (type png)
+<use graphs/L1_Loss.png>
+Package pdftex.def Info: graphs/L1_Loss.png  used on input line 275.
+(pdftex.def)             Requested size: 219.08614pt x 136.43387pt.
+LaTeX Font Info:    Trying to load font information for TS1+ptm on input line 3
+41.
+ (/usr/local/texlive/2026basic/texmf-dist/tex/latex/psnfss/ts1ptm.fd
+File: ts1ptm.fd 2001/06/04 font definitions for TS1/ptm.
+)
+[6 <./graphs/L1_Loss.png>]
+<graphs/l2_stage1_grid.png, id=205, 1885.0425pt x 636.3775pt>
 File: graphs/l2_stage1_grid.png Graphic file (type png)
 <use graphs/l2_stage1_grid.png>
-Package pdftex.def Info: graphs/l2_stage1_grid.png  used on input line 240.
+Package pdftex.def Info: graphs/l2_stage1_grid.png  used on input line 371.
 (pdftex.def)             Requested size: 219.08614pt x 73.95384pt.
-<graphs/l2_stage1_summary.png, id=195, 1098.1025pt x 536.0025pt>
+<graphs/l2_stage1_summary.png, id=206, 1098.1025pt x 536.0025pt>
 File: graphs/l2_stage1_summary.png Graphic file (type png)
 <use graphs/l2_stage1_summary.png>
-Package pdftex.def Info: graphs/l2_stage1_summary.png  used on input line 247.
+Package pdftex.def Info: graphs/l2_stage1_summary.png  used on input line 378.
 (pdftex.def)             Requested size: 219.08614pt x 106.93687pt.
-<graphs/l2_stage1_loss.png, id=196, 792.9625pt x 491.8375pt>
+<graphs/l2_stage1_loss.png, id=207, 792.9625pt x 491.8375pt>
 File: graphs/l2_stage1_loss.png Graphic file (type png)
 <use graphs/l2_stage1_loss.png>
-Package pdftex.def Info: graphs/l2_stage1_loss.png  used on input line 254.
+Package pdftex.def Info: graphs/l2_stage1_loss.png  used on input line 385.
 (pdftex.def)             Requested size: 219.08614pt x 135.88988pt.
- [6 <./graphs/l2_stage1_grid.png (PNG copy)> <./graphs/l2_stage1_summary.png (P
+ [7 <./graphs/l2_stage1_grid.png (PNG copy)> <./graphs/l2_stage1_summary.png (P
 NG copy)> <./graphs/l2_stage1_loss.png (PNG copy)>]
-<graphs/l2_stage2_thresholds.png, id=208, 417.56pt x 459.7175pt>
+<graphs/l2_stage2_thresholds.png, id=221, 417.56pt x 459.7175pt>
 File: graphs/l2_stage2_thresholds.png Graphic file (type png)
 <use graphs/l2_stage2_thresholds.png>
-Package pdftex.def Info: graphs/l2_stage2_thresholds.png  used on input line 26
-9.
+Package pdftex.def Info: graphs/l2_stage2_thresholds.png  used on input line 40
+0.
 (pdftex.def)             Requested size: 131.45302pt x 144.7276pt.
-<graphs/l2_stage2_positives.png, id=209, 646.415pt x 471.7625pt>
+<graphs/l2_stage2_positives.png, id=222, 646.415pt x 471.7625pt>
 File: graphs/l2_stage2_positives.png Graphic file (type png)
 <use graphs/l2_stage2_positives.png>
-Package pdftex.def Info: graphs/l2_stage2_positives.png  used on input line 276
+Package pdftex.def Info: graphs/l2_stage2_positives.png  used on input line 407
 .
 (pdftex.def)             Requested size: 219.08614pt x 159.89322pt.
-<graphs/l2_stage2_summary.png, id=210, 949.5475pt x 505.89pt>
+<graphs/l2_stage2_summary.png, id=223, 949.5475pt x 505.89pt>
 File: graphs/l2_stage2_summary.png Graphic file (type png)
 <use graphs/l2_stage2_summary.png>
-Package pdftex.def Info: graphs/l2_stage2_summary.png  used on input line 283.
+Package pdftex.def Info: graphs/l2_stage2_summary.png  used on input line 414.
 (pdftex.def)             Requested size: 219.08614pt x 116.72276pt.
-<graphs/l2_stage3_grid.png, id=213, 1832.8475pt x 911.405pt>
+
+[8 <./graphs/l2_stage2_thresholds.png (PNG copy)> <./graphs/l2_stage2_positives
+.png (PNG copy)> <./graphs/l2_stage2_summary.png (PNG copy)>]
+<graphs/l2_stage3_grid.png, id=234, 1832.8475pt x 911.405pt>
 File: graphs/l2_stage3_grid.png Graphic file (type png)
 <use graphs/l2_stage3_grid.png>
-Package pdftex.def Info: graphs/l2_stage3_grid.png  used on input line 296.
+Package pdftex.def Info: graphs/l2_stage3_grid.png  used on input line 427.
 (pdftex.def)             Requested size: 219.08614pt x 108.93275pt.
-<graphs/l2_stage3_summary.png, id=214, 945.5325pt x 507.8975pt>
+<graphs/l2_stage3_summary.png, id=235, 945.5325pt x 507.8975pt>
 File: graphs/l2_stage3_summary.png Graphic file (type png)
 <use graphs/l2_stage3_summary.png>
-Package pdftex.def Info: graphs/l2_stage3_summary.png  used on input line 303.
+Package pdftex.def Info: graphs/l2_stage3_summary.png  used on input line 434.
 (pdftex.def)             Requested size: 219.08614pt x 117.68195pt.
- [7 <./graphs/l2_stage2_thresholds.png (PNG copy)> <./graphs/l2_stage2_positive
-s.png (PNG copy)> <./graphs/l2_stage2_summary.png (PNG copy)> <./graphs/l2_stag
-e3_grid.png (PNG copy)>]
-Underfull \hbox (badness 1038) in paragraph at lines 310--311
+
+Underfull \hbox (badness 1038) in paragraph at lines 441--442
 \T1/ptm/b/n/10.95 (+20) Func-tions, L2 Reg-u-lar-iza-tion, Ar-chi-tec-ture,
  []
 
-<graphs/l2_stage4_grid.png, id=225, 1850.915pt x 911.405pt>
+<graphs/l2_stage4_grid.png, id=236, 1850.915pt x 911.405pt>
 File: graphs/l2_stage4_grid.png Graphic file (type png)
 <use graphs/l2_stage4_grid.png>
-Package pdftex.def Info: graphs/l2_stage4_grid.png  used on input line 322.
+Package pdftex.def Info: graphs/l2_stage4_grid.png  used on input line 453.
 (pdftex.def)             Requested size: 219.08614pt x 107.87584pt.
-<graphs/l2_stage4_loss.png, id=226, 791.95876pt x 491.8375pt>
+<graphs/l2_stage4_loss.png, id=237, 791.95876pt x 491.8375pt>
 File: graphs/l2_stage4_loss.png Graphic file (type png)
 <use graphs/l2_stage4_loss.png>
-Package pdftex.def Info: graphs/l2_stage4_loss.png  used on input line 329.
+Package pdftex.def Info: graphs/l2_stage4_loss.png  used on input line 460.
 (pdftex.def)             Requested size: 219.08614pt x 136.055pt.
-[8 <./graphs/l2_stage3_summary.png (PNG copy)> <./graphs/l2_stage4_grid.png (PN
-G copy)> <./graphs/l2_stage4_loss.png (PNG copy)>]
-Underfull \hbox (badness 1776) in paragraph at lines 346--347
+[9 <./graphs/l2_stage3_grid.png (PNG copy)> <./graphs/l2_stage3_summary.png (PN
+G copy)> <./graphs/l2_stage4_grid.png (PNG copy)> <./graphs/l2_stage4_loss.png 
+(PNG copy)>]
+Underfull \hbox (badness 1776) in paragraph at lines 477--478
 \T1/ptm/m/n/10.95 (+20) model with the 48-hour ob-ser-va-tion win-dow
  []
 
-<graphs/Binary_Average_Metrics.png, id=235, 626.34pt x 165.61874pt>
+<graphs/Binary_Average_Metrics.png, id=247, 626.34pt x 165.61874pt>
 File: graphs/Binary_Average_Metrics.png Graphic file (type png)
 <use graphs/Binary_Average_Metrics.png>
 Package pdftex.def Info: graphs/Binary_Average_Metrics.png  used on input line 
-351.
+482.
 (pdftex.def)             Requested size: 219.08614pt x 57.93204pt.
-<graphs/LET_IS_Average_Metrics_Comparison.png, id=237, 626.34pt x 170.6375pt>
+<graphs/LET_IS_Average_Metrics_Comparison.png, id=248, 626.34pt x 170.6375pt>
 File: graphs/LET_IS_Average_Metrics_Comparison.png Graphic file (type png)
 <use graphs/LET_IS_Average_Metrics_Comparison.png>
 Package pdftex.def Info: graphs/LET_IS_Average_Metrics_Comparison.png  used on 
-input line 359.
+input line 490.
 (pdftex.def)             Requested size: 219.08614pt x 59.68756pt.
-<graphs/Binary_48hrs.png, id=238, 640.3925pt x 344.28625pt>
+<graphs/Binary_48hrs.png, id=249, 640.3925pt x 344.28625pt>
 File: graphs/Binary_48hrs.png Graphic file (type png)
 <use graphs/Binary_48hrs.png>
-Package pdftex.def Info: graphs/Binary_48hrs.png  used on input line 370.
+Package pdftex.def Info: graphs/Binary_48hrs.png  used on input line 501.
 (pdftex.def)             Requested size: 219.08614pt x 117.78073pt.
-<graphs/Binary_72hrs.png, id=239, 650.43pt x 346.29375pt>
+<graphs/Binary_72hrs.png, id=250, 650.43pt x 346.29375pt>
 File: graphs/Binary_72hrs.png Graphic file (type png)
 <use graphs/Binary_72hrs.png>
-Package pdftex.def Info: graphs/Binary_72hrs.png  used on input line 378.
+Package pdftex.def Info: graphs/Binary_72hrs.png  used on input line 509.
 (pdftex.def)             Requested size: 219.08614pt x 116.63924pt.
-
-Underfull \hbox (badness 10000) in paragraph at lines 387--388
+[10 <./graphs/Binary_Average_Metrics.png> <./graphs/LET_IS_Average_Metrics_Comp
+arison.png> <./graphs/Binary_48hrs.png>]
+Underfull \hbox (badness 10000) in paragraph at lines 518--519
  []\T1/ptm/b/n/10.95 (+20) Architectural Ex-per-i-men-ta-tion[] \T1/ptm/m/n/10.
 95 (+20) A sub-
  []
 
-[9 <./graphs/Binary_Average_Metrics.png> <./graphs/LET_IS_Average_Metrics_Compa
-rison.png> <./graphs/Binary_48hrs.png> <./graphs/Binary_72hrs.png>] [10]
-Underfull \hbox (badness 1454) in paragraph at lines 447--450
+[11 <./graphs/Binary_72hrs.png>]
+Underfull \hbox (badness 1454) in paragraph at lines 578--581
 \T1/ptm/m/n/10.95 (+20) The 1700 pa-tient records are di-vided into a
  []
 
 
-Underfull \hbox (badness 1389) in paragraph at lines 459--460
+Underfull \hbox (badness 1389) in paragraph at lines 590--591
 \T1/ptm/m/n/10.95 (+20) The met-rics that were in-tro-duced dur-ing the
  []
 
-[11]
-<graphs/binary_error_stats.png, id=267, 627.34375pt x 176.66pt>
+<graphs/table_eval.png, id=272, 572.1375pt x 321.2pt>
+File: graphs/table_eval.png Graphic file (type png)
+<use graphs/table_eval.png>
+Package pdftex.def Info: graphs/table_eval.png  used on input line 597.
+(pdftex.def)             Requested size: 219.08614pt x 122.99338pt.
+[12]
+! Missing $ inserted.
+<inserted text> 
+                $
+l.602 ...a ROC-AUC of 0.6399 were achieved. PREDS_
+                                                  TAH had an accuracy of 98....
+
+? 
+! Missing $ inserted.
+<inserted text> 
+                $
+l.603 
+      
+? 
+<graphs/binary_error_stats.png, id=279, 627.34375pt x 176.66pt>
 File: graphs/binary_error_stats.png Graphic file (type png)
 <use graphs/binary_error_stats.png>
-Package pdftex.def Info: graphs/binary_error_stats.png  used on input line 482.
+Package pdftex.def Info: graphs/binary_error_stats.png  used on input line 622.
 
 (pdftex.def)             Requested size: 219.08614pt x 61.69444pt.
-<graphs/binary_metrics.png, id=268, 625.33624pt x 322.20375pt>
+<graphs/binary_metrics.png, id=280, 625.33624pt x 322.20375pt>
 File: graphs/binary_metrics.png Graphic file (type png)
 <use graphs/binary_metrics.png>
-Package pdftex.def Info: graphs/binary_metrics.png  used on input line 490.
+Package pdftex.def Info: graphs/binary_metrics.png  used on input line 630.
 (pdftex.def)             Requested size: 219.08614pt x 112.88115pt.
-<graphs/LET_IS_class_metrics.png, id=269, 425.59pt x 317.185pt>
+[13 <./graphs/table_eval.png> <./graphs/binary_error_stats.png>]
+<graphs/LET_IS_class_metrics.png, id=291, 425.59pt x 317.185pt>
 File: graphs/LET_IS_class_metrics.png Graphic file (type png)
 <use graphs/LET_IS_class_metrics.png>
-Package pdftex.def Info: graphs/LET_IS_class_metrics.png  used on input line 49
+Package pdftex.def Info: graphs/LET_IS_class_metrics.png  used on input line 63
 8.
 (pdftex.def)             Requested size: 219.08614pt x 163.2819pt.
-<graphs/LET_IS_confusion_matrix.png, id=270, 414.54875pt x 373.395pt>
+<graphs/LET_IS_confusion_matrix.png, id=292, 414.54875pt x 373.395pt>
 File: graphs/LET_IS_confusion_matrix.png Graphic file (type png)
 <use graphs/LET_IS_confusion_matrix.png>
 Package pdftex.def Info: graphs/LET_IS_confusion_matrix.png  used on input line
- 506.
+ 646.
 (pdftex.def)             Requested size: 219.08614pt x 197.33435pt.
- [12 <./graphs/binary_error_stats.png> <./graphs/binary_metrics.png> <./graphs/
-LET_IS_class_metrics.png> <./graphs/LET_IS_confusion_matrix.png>]
-<graphs/val_test_avg_metrics.png, id=283, 627.34375pt x 129.48375pt>
+ [14 <./graphs/binary_metrics.png> <./graphs/LET_IS_class_metrics.png> <./graph
+s/LET_IS_confusion_matrix.png>]
+<graphs/val_test_avg_metrics.png, id=303, 627.34375pt x 129.48375pt>
 File: graphs/val_test_avg_metrics.png Graphic file (type png)
 <use graphs/val_test_avg_metrics.png>
-Package pdftex.def Info: graphs/val_test_avg_metrics.png  used on input line 52
+Package pdftex.def Info: graphs/val_test_avg_metrics.png  used on input line 66
 3.
 (pdftex.def)             Requested size: 219.08614pt x 45.21921pt.
-<graphs/binary_val_test_bar_graph.png, id=284, 636.3775pt x 316.18124pt>
+<graphs/binary_val_test_bar_graph.png, id=304, 636.3775pt x 316.18124pt>
 File: graphs/binary_val_test_bar_graph.png Graphic file (type png)
 <use graphs/binary_val_test_bar_graph.png>
 Package pdftex.def Info: graphs/binary_val_test_bar_graph.png  used on input li
-ne 531.
+ne 671.
 (pdftex.def)             Requested size: 219.08614pt x 108.85106pt.
-<graphs/LET_IS_val_test_bar_graph.png, id=285, 627.34375pt x 310.15875pt>
+<graphs/LET_IS_val_test_bar_graph.png, id=305, 627.34375pt x 310.15875pt>
 File: graphs/LET_IS_val_test_bar_graph.png Graphic file (type png)
 <use graphs/LET_IS_val_test_bar_graph.png>
 Package pdftex.def Info: graphs/LET_IS_val_test_bar_graph.png  used on input li
-ne 539.
+ne 679.
 (pdftex.def)             Requested size: 219.08614pt x 108.31581pt.
- [13 <./graphs/val_test_avg_metrics.png> <./graphs/binary_val_test_bar_graph.pn
-g> <./graphs/LET_IS_val_test_bar_graph.png>]
-<graphs/val_test_ROC_bar.png, id=298, 630.355pt x 238.8925pt>
+<graphs/val_test_ROC_bar.png, id=306, 630.355pt x 238.8925pt>
 File: graphs/val_test_ROC_bar.png Graphic file (type png)
 <use graphs/val_test_ROC_bar.png>
-Package pdftex.def Info: graphs/val_test_ROC_bar.png  used on input line 550.
+Package pdftex.def Info: graphs/val_test_ROC_bar.png  used on input line 690.
 (pdftex.def)             Requested size: 219.08614pt x 83.03038pt.
 
-Underfull \hbox (badness 1852) in paragraph at lines 556--557
+Underfull \hbox (badness 1852) in paragraph at lines 696--697
 []\T1/ptm/m/n/10.95 (+20) However, the ex-tent of gen-er-al-iza-tion var-
  []
 
-<graphs/bin_error_margins.png, id=299, 631.35875pt x 207.77625pt>
+[15 <./graphs/val_test_avg_metrics.png> <./graphs/binary_val_test_bar_graph.png
+> <./graphs/LET_IS_val_test_bar_graph.png> <./graphs/val_test_ROC_bar.png>]
+<graphs/bin_error_margins.png, id=319, 631.35875pt x 207.77625pt>
 File: graphs/bin_error_margins.png Graphic file (type png)
 <use graphs/bin_error_margins.png>
-Package pdftex.def Info: graphs/bin_error_margins.png  used on input line 567.
+Package pdftex.def Info: graphs/bin_error_margins.png  used on input line 707.
 (pdftex.def)             Requested size: 219.08614pt x 72.10136pt.
-<graphs/LET_IS_error_margins.png, id=300, 626.34pt x 201.75375pt>
+<graphs/LET_IS_error_margins.png, id=320, 626.34pt x 201.75375pt>
 File: graphs/LET_IS_error_margins.png Graphic file (type png)
 <use graphs/LET_IS_error_margins.png>
-Package pdftex.def Info: graphs/LET_IS_error_margins.png  used on input line 57
+Package pdftex.def Info: graphs/LET_IS_error_margins.png  used on input line 71
 5.
 (pdftex.def)             Requested size: 219.08614pt x 70.57176pt.
-<graphs/incorrect_pred_individual_patients.png, id=301, 626.34pt x 215.80624pt>
+<graphs/incorrect_pred_individual_patients.png, id=321, 626.34pt x 215.80624pt>
 
 File: graphs/incorrect_pred_individual_patients.png Graphic file (type png)
 <use graphs/incorrect_pred_individual_patients.png>
 Package pdftex.def Info: graphs/incorrect_pred_individual_patients.png  used on
- input line 586.
+ input line 726.
 (pdftex.def)             Requested size: 219.08614pt x 75.48721pt.
-[14 <./graphs/val_test_ROC_bar.png> <./graphs/bin_error_margins.png> <./graphs/
-LET_IS_error_margins.png> <./graphs/incorrect_pred_individual_patients.png>]
-(./main.bbl) [15] (./main.aux)
+
+[16 <./graphs/bin_error_margins.png> <./graphs/LET_IS_error_margins.png> <./gra
+phs/incorrect_pred_individual_patients.png>] (./main.bbl) [17
+
+] (./main.aux)
  ***********
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
@@ -756,11 +805,11 @@ Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 26C154773294AE09B3484BA83A66FD68;5087.
  ) 
 Here is how much of TeX's memory you used:
- 15158 strings out of 469006
- 245052 string characters out of 5454814
- 699811 words of memory out of 5000000
- 43321 multiletter control sequences out of 15000+600000
- 668344 words of font info for 235 fonts, out of 8000000 for 9000
+ 15225 strings out of 469006
+ 246214 string characters out of 5454814
+ 700069 words of memory out of 5000000
+ 43364 multiletter control sequences out of 15000+600000
+ 669098 words of font info for 244 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
  90i,10n,93p,1924b,474s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2026basic/texmf-dist/fonts/type1/public/inconsolata/Incon
@@ -774,10 +823,10 @@ type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fo
 nts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
 ype1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (15 pages, 2962036 bytes).
+Output written on main.pdf (17 pages, 3170840 bytes).
 PDF statistics:
- 419 PDF objects out of 1000 (max. 8388607)
- 338 compressed objects within 4 object streams
- 96 named destinations out of 1000 (max. 500000)
- 38246 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 439 PDF objects out of 1000 (max. 8388607)
+ 352 compressed objects within 4 object streams
+ 103 named destinations out of 1000 (max. 500000)
+ 40304 words of extra memory for PDF output out of 42996 (max. 10000000)
 
