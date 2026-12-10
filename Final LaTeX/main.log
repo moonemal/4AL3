@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  10 DEC 2026 14:38
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.3.1)  10 DEC 2026 14:59
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -540,17 +540,7 @@ Package microtype Info: Loading generic protrusion settings for font family
 (microtype)             For optimal results, create family-specific settings.
 (microtype)             See the microtype manual for details.
 
-Underfull \hbox (badness 10000) in paragraph at lines 92--93
-[]\T1/ptm/m/n/10.95 (+20) They used three shared hid-den lay-ers
- []
-
-
-Underfull \hbox (badness 4084) in paragraph at lines 92--93
-\T1/ptm/m/n/10.95 (+20) [512,256,128] with batch nor-mal-iza-tion and
- []
-
-
-Underfull \hbox (badness 1067) in paragraph at lines 94--95
+Underfull \hbox (badness 1067) in paragraph at lines 92--93
 \T1/ptm/m/n/10.95 (+20) progress re-port MLP and the re-search paper-
  []
 
@@ -648,48 +638,50 @@ File: graphs/l2_stage4_grid.png Graphic file (type png)
 <use graphs/l2_stage4_grid.png>
 Package pdftex.def Info: graphs/l2_stage4_grid.png  used on input line 453.
 (pdftex.def)             Requested size: 219.08614pt x 107.87584pt.
-<graphs/l2_stage4_loss.png, id=237, 791.95876pt x 491.8375pt>
+[9 <./graphs/l2_stage3_grid.png (PNG copy)> <./graphs/l2_stage3_summary.png (PN
+G copy)>]
+<graphs/l2_stage4_loss.png, id=244, 791.95876pt x 491.8375pt>
 File: graphs/l2_stage4_loss.png Graphic file (type png)
 <use graphs/l2_stage4_loss.png>
 Package pdftex.def Info: graphs/l2_stage4_loss.png  used on input line 460.
 (pdftex.def)             Requested size: 219.08614pt x 136.055pt.
-[9 <./graphs/l2_stage3_grid.png (PNG copy)> <./graphs/l2_stage3_summary.png (PN
-G copy)> <./graphs/l2_stage4_grid.png (PNG copy)> <./graphs/l2_stage4_loss.png 
-(PNG copy)>]
+
 Underfull \hbox (badness 1776) in paragraph at lines 477--478
 \T1/ptm/m/n/10.95 (+20) model with the 48-hour ob-ser-va-tion win-dow
  []
 
-<graphs/Binary_Average_Metrics.png, id=247, 626.34pt x 165.61874pt>
+<graphs/Binary_Average_Metrics.png, id=245, 626.34pt x 165.61874pt>
 File: graphs/Binary_Average_Metrics.png Graphic file (type png)
 <use graphs/Binary_Average_Metrics.png>
 Package pdftex.def Info: graphs/Binary_Average_Metrics.png  used on input line 
 482.
 (pdftex.def)             Requested size: 219.08614pt x 57.93204pt.
-<graphs/LET_IS_Average_Metrics_Comparison.png, id=248, 626.34pt x 170.6375pt>
+<graphs/LET_IS_Average_Metrics_Comparison.png, id=246, 626.34pt x 170.6375pt>
 File: graphs/LET_IS_Average_Metrics_Comparison.png Graphic file (type png)
 <use graphs/LET_IS_Average_Metrics_Comparison.png>
 Package pdftex.def Info: graphs/LET_IS_Average_Metrics_Comparison.png  used on 
 input line 490.
 (pdftex.def)             Requested size: 219.08614pt x 59.68756pt.
-<graphs/Binary_48hrs.png, id=249, 640.3925pt x 344.28625pt>
+[10 <./graphs/l2_stage4_grid.png (PNG copy)> <./graphs/l2_stage4_loss.png (PNG 
+copy)> <./graphs/Binary_Average_Metrics.png> <./graphs/LET_IS_Average_Metrics_C
+omparison.png>]
+<graphs/Binary_48hrs.png, id=258, 640.3925pt x 344.28625pt>
 File: graphs/Binary_48hrs.png Graphic file (type png)
 <use graphs/Binary_48hrs.png>
 Package pdftex.def Info: graphs/Binary_48hrs.png  used on input line 501.
 (pdftex.def)             Requested size: 219.08614pt x 117.78073pt.
-<graphs/Binary_72hrs.png, id=250, 650.43pt x 346.29375pt>
+<graphs/Binary_72hrs.png, id=259, 650.43pt x 346.29375pt>
 File: graphs/Binary_72hrs.png Graphic file (type png)
 <use graphs/Binary_72hrs.png>
 Package pdftex.def Info: graphs/Binary_72hrs.png  used on input line 509.
 (pdftex.def)             Requested size: 219.08614pt x 116.63924pt.
-[10 <./graphs/Binary_Average_Metrics.png> <./graphs/LET_IS_Average_Metrics_Comp
-arison.png> <./graphs/Binary_48hrs.png>]
+
 Underfull \hbox (badness 10000) in paragraph at lines 518--519
  []\T1/ptm/b/n/10.95 (+20) Architectural Ex-per-i-men-ta-tion[] \T1/ptm/m/n/10.
 95 (+20) A sub-
  []
 
-[11 <./graphs/Binary_72hrs.png>]
+[11 <./graphs/Binary_48hrs.png> <./graphs/Binary_72hrs.png>]
 Underfull \hbox (badness 1454) in paragraph at lines 578--581
 \T1/ptm/m/n/10.95 (+20) The 1700 pa-tient records are di-vided into a
  []
@@ -699,12 +691,13 @@ Underfull \hbox (badness 1389) in paragraph at lines 590--591
 \T1/ptm/m/n/10.95 (+20) The met-rics that were in-tro-duced dur-ing the
  []
 
-<graphs/table_eval.png, id=272, 572.1375pt x 321.2pt>
+[12]
+<graphs/table_eval.png, id=276, 572.1375pt x 321.2pt>
 File: graphs/table_eval.png Graphic file (type png)
 <use graphs/table_eval.png>
 Package pdftex.def Info: graphs/table_eval.png  used on input line 597.
 (pdftex.def)             Requested size: 219.08614pt x 122.99338pt.
-[12]
+
 ! Missing $ inserted.
 <inserted text> 
                 $
@@ -718,32 +711,32 @@ l.602 ...a ROC-AUC of 0.6399 were achieved. PREDS_
 l.603 
       
 ? 
-<graphs/binary_error_stats.png, id=279, 627.34375pt x 176.66pt>
+[13 <./graphs/table_eval.png>]
+<graphs/binary_error_stats.png, id=287, 627.34375pt x 176.66pt>
 File: graphs/binary_error_stats.png Graphic file (type png)
 <use graphs/binary_error_stats.png>
 Package pdftex.def Info: graphs/binary_error_stats.png  used on input line 622.
 
 (pdftex.def)             Requested size: 219.08614pt x 61.69444pt.
-<graphs/binary_metrics.png, id=280, 625.33624pt x 322.20375pt>
+<graphs/binary_metrics.png, id=288, 625.33624pt x 322.20375pt>
 File: graphs/binary_metrics.png Graphic file (type png)
 <use graphs/binary_metrics.png>
 Package pdftex.def Info: graphs/binary_metrics.png  used on input line 630.
 (pdftex.def)             Requested size: 219.08614pt x 112.88115pt.
-[13 <./graphs/table_eval.png> <./graphs/binary_error_stats.png>]
-<graphs/LET_IS_class_metrics.png, id=291, 425.59pt x 317.185pt>
+<graphs/LET_IS_class_metrics.png, id=289, 425.59pt x 317.185pt>
 File: graphs/LET_IS_class_metrics.png Graphic file (type png)
 <use graphs/LET_IS_class_metrics.png>
 Package pdftex.def Info: graphs/LET_IS_class_metrics.png  used on input line 63
 8.
 (pdftex.def)             Requested size: 219.08614pt x 163.2819pt.
-<graphs/LET_IS_confusion_matrix.png, id=292, 414.54875pt x 373.395pt>
+<graphs/LET_IS_confusion_matrix.png, id=290, 414.54875pt x 373.395pt>
 File: graphs/LET_IS_confusion_matrix.png Graphic file (type png)
 <use graphs/LET_IS_confusion_matrix.png>
 Package pdftex.def Info: graphs/LET_IS_confusion_matrix.png  used on input line
  646.
 (pdftex.def)             Requested size: 219.08614pt x 197.33435pt.
- [14 <./graphs/binary_metrics.png> <./graphs/LET_IS_class_metrics.png> <./graph
-s/LET_IS_confusion_matrix.png>]
+ [14 <./graphs/binary_error_stats.png> <./graphs/binary_metrics.png> <./graphs/
+LET_IS_class_metrics.png> <./graphs/LET_IS_confusion_matrix.png>]
 <graphs/val_test_avg_metrics.png, id=303, 627.34375pt x 129.48375pt>
 File: graphs/val_test_avg_metrics.png Graphic file (type png)
 <use graphs/val_test_avg_metrics.png>
@@ -799,13 +792,17 @@ phs/incorrect_pred_individual_patients.png>] (./main.bbl) [17] (./main.aux)
 LaTeX2e <2025-11-01>
 L3 programming layer <2026-01-19>
  ***********
+
+
+LaTeX Warning: Label(s) may have changed. Rerun to get cross-references right.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
 (rerunfilecheck)             Checksum: 26C154773294AE09B3484BA83A66FD68;5087.
  ) 
 Here is how much of TeX's memory you used:
  15225 strings out of 469006
  246214 string characters out of 5454814
- 700069 words of memory out of 5000000
+ 699069 words of memory out of 5000000
  43364 multiletter control sequences out of 15000+600000
  669098 words of font info for 244 fonts, out of 8000000 for 9000
  319 hyphenation exceptions out of 8191
@@ -821,7 +818,7 @@ type1/public/amsfonts/cm/cmsy10.pfb></usr/local/texlive/2026basic/texmf-dist/fo
 nts/type1/urw/times/utmb8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/t
 ype1/urw/times/utmr8a.pfb></usr/local/texlive/2026basic/texmf-dist/fonts/type1/
 urw/times/utmri8a.pfb>
-Output written on main.pdf (17 pages, 3170886 bytes).
+Output written on main.pdf (17 pages, 3171063 bytes).
 PDF statistics:
  439 PDF objects out of 1000 (max. 8388607)
  352 compressed objects within 4 object streams
