@@ -41,6 +41,36 @@ The L2 regularization experiments were done in four stages. Each notebook uses t
 | `l2_bn_dropout_experiments.ipynb` | Stage 4: Grid search over architecture (Current, Wide, Paper-sized), batch normalization (on/off) and dropout (0.0, 0.2, 0.4) with alpha = 0.5, L2 = 0.01 and tuned thresholds. Contains the final model configuration. |
 | `l2_bn_dropout_tuned_thresholds.csv` | Validation results for the final model (Paper-sized [512, 256, 128], batch normalization, dropout 0.4, alpha = 0.5, L2 = 0.01). |
 
+### 48H_72H_Experiment/
+
+The observation window experiments were conducted to evaluate the impact of using 48-hour and 72-hour clinical observation windows on model performance. Both the progress report MLP architecture and the research paper's MLP architecture were evaluated under the same observation windows and class-weighting configurations to facilitate comparison.
+
+| File | Description |
+|---|---|
+| `comparison_data/` | Stores results used to compare model architectures and observation windows. |
+| `preprocessed_data/` | Contains the preprocessed data for the 48-hour observation window. |
+| `preprocessed_data_72h/` | Contains the preprocessed data for the 72-hour observation window. |
+| `test_results/` | Stores model evaluation results obtained from the test datasets. |
+| `comparison.ipynb` | Compares the performance of the original MLP and research paper's MLP architectures across both observation windows. |
+| `data_preprocessing_48h.ipynb` | Performs data preprocessing for the 48-hour observation window. |
+| `data_preprocessing_72h.ipynb` | Performs data preprocessing for the 72-hour observation window. |
+| `model_implementation_48h.ipynb` | Implements and evaluates the original MLP using the 48-hour observation window. |
+| `model_implementation_72h.ipynb` | Implements and evaluates the original MLP using the 72-hour observation window. |
+| `paper_model_implementation_48h.ipynb` | Implements and evaluates the research paper's MLP architecture using the 48-hour observation window. |
+| `paper_model_implementation_72h.ipynb` | Implements and evaluates the research paper's MLP architecture using the 72-hour observation window. |
+| `test_set_comparison.ipynb` | Compares model performance on the test datasets across architectures and observation windows. |
+
+### Error_Analysis/
+
+The error analysis was conducted to further investigate the predictive performance and limitations of the final selected MLP configuration across the prediction targets.
+
+| File | Description |
+|---|---|
+| `final_model_implementation.ipynb` | Implements the final selected MLP configuration and conducts error analysis to investigate model performance and prediction errors. |
+| `final_model_validation_metrics.csv` | Stores the validation performance metrics of the final selected model. |
+
+
+
 ## Dependencies
 
 The project uses Python and the following libraries:

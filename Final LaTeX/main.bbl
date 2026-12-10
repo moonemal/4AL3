@@ -1,4 +1,4 @@
-\begin{thebibliography}{6}
+\begin{thebibliography}{7}
 \providecommand{\natexlab}[1]{#1}
 
 \bibitem[{Caruana(1997)}]{caruana1997}
@@ -27,6 +27,15 @@ F.~Makhmudov, N.~Ravshanov, D.~Akhmedov, O.~Pekos, D.~Turimov, and Y.-I. Cho.
 \newblock \href {https://doi.org/10.3390/bioengineering12050520} {A multitask
   deep learning model for predicting myocardial infarction complications}.
 \newblock \emph{Bioengineering}, 12(5):520.
+
+\bibitem[{Ojeda et~al.(2023)Ojeda, Jansen, Thi{\'e}ry, Blankenberg, Weimar,
+  Schmid, and Ziegler}]{Ojeda2023}
+Francisco~M. Ojeda, Max~L. Jansen, Alexandre Thi{\'e}ry, Stefan Blankenberg,
+  Christian Weimar, Matthias Schmid, and Andreas Ziegler. 2023.
+\newblock \href {https://pubmed.ncbi.nlm.nih.gov/37849356/} {Calibrating
+  machine learning approaches for probability estimation: A comprehensive
+  comparison}.
+\newblock \emph{Statistics in Medicine}, 42(29):5451--5478.
 
 \bibitem[{Yavru and Yılmaz~Gündüz(2022)}]{yavru2022}
 İ.~B. Yavru and S.~Yılmaz~Gündüz. 2022.
