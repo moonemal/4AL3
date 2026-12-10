@@ -356,7 +356,31 @@ The final model also outperformed the original MLP from the progress report, whi
 
 % --- Lakysha: evaluation goes here ---
 
+\subsection{Evaluation Strategy}
 
+To ensure the correct model was chosen, we evaluated multiple models. For this test set, we evaluated L1 regularization, L2 regularization, and the difference between data for 48/72 hours.
+
+We used fixed training, validation, and test spllatexmk -pdf main.texits to evaluate performance and generalize the MLP across 11 binary complications and 8 categorical outcomes. The training set is used to understand model parameters; validation is used for hyperparameter selection, comparison of code architecture, early stopping and the decision threshold. Test set is held for the final evaluation of L2 for an unbiased performance of the unseen patient data.
+
+Through a grid search of 18 different configurations, different network architecture, batch normalization, and dropout rates. To rank configurations the validation ROC-AUC score, also measured using equal weights to the mean ROC-AUC of 11 binary complications and the macro ROC-AUC of \texttt{LET\_IS}.
+
+\subsection{Training, Validation, Test Splits}
+
+The 1700 patient records are divided into a 70/15/15 split. There are 1700 patient records; in training, we used 255 patients, and in testing, 255 patients were used. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
+
+\subsection{Cross Validation}
+
+In this test set, K-fold cross-validation wasn't used. Instead, a fixed holdout validation strategy was implemented, showing model configurations to be evaluated consistently using a similar validation set. Patients of 5 epochs, resotre model weights associated with lowest validation loss. The models were trained for 50 epochs along with a batch size of 32.
+
+To evaluate the dataset, different metrics were used to get an understanding of which model is the best fit. There were comparisons drawn including accuracy, precision, recall, F1-score, macro F1-score, ROC-AUC, PR-AUC, Confusion matrix, and lastly the combined ROC-AUC. The decision threshold were set to 0.5. However, resulted in very positive predictions for complications.
+
+\subsection{The adequacy of metrics from the progress report}
+
+The metrics that were introduced during the progress report stage provided a useful foundation for evaluating model performance. Accuracy alone was found to be insufficient since there was a significant class imbalance across complication outcomes. A model could have high accuracy because it identifies patients with high complications.
+
+Looking at an example: architecture experiments, the selected configuration achieved \texttt{LET\_IS} validation accuracy of 80.39\%, the macro F1-score of 0.2158. The mean positive class F1-score was 0.0455 at the default classification threshold of 0.5.
+
+Greater emphasis was placed on macro F1, ROC-AUC, PR-AUC, and the confusion matrix analysis. A more comprehensive understanding was formed from the model's ability to identify potential complications
 \section{Progress}\label{sec:progress}
 
 In the progress report, the plan stated was to evaluate the binary complications using precision, recall, F1-score and PR-AUC, and to look at the performance for each class of the LET\_IS target. We also planned to try L1 and L2 regularization, different architectures and potentially cross-validation to help choose the best model configuration. Another goal was to compare the 48-hour and 72-hour feature sets as suggested by the TA. The TA also mentioned exploring other models and to include all the project files with a detailed README.
