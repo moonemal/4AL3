@@ -360,13 +360,15 @@ The final model also outperformed the original MLP from the progress report, whi
 
 To ensure the correct model was chosen, we evaluated multiple models. For this test set, we evaluated L1 regularization, L2 regularization, and the difference between data for 48/72 hours.
 
-We used fixed training, validation, and test spllatexmk -pdf main.texits to evaluate performance and generalize the MLP across 11 binary complications and 8 categorical outcomes. The training set is used to understand model parameters; validation is used for hyperparameter selection, comparison of code architecture, early stopping and the decision threshold. Test set is held for the final evaluation of L2 for an unbiased performance of the unseen patient data.
+We used fixed training, validation, and testing to evaluate performance and generalize the MLP across 11 binary complications and one eight-class categorical outcome. The training set is used to understand model parameters; validation is used for hyperparameter selection, comparison of code architecture, early stopping and the decision threshold. Test set is held for the final evaluation of L2 for an unbiased performance of the unseen patient data.
 
 Through a grid search of 18 different configurations, different network architecture, batch normalization, and dropout rates. To rank configurations the validation ROC-AUC score, also measured using equal weights to the mean ROC-AUC of 11 binary complications and the macro ROC-AUC of \texttt{LET\_IS}.
 
 \subsection{Training, Validation, Test Splits}
 
-The 1700 patient records are divided into a 70/15/15 split. There are 1700 patient records; in training, we used 255 patients, and in testing, 255 patients were used. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
+The 1700 patient records are divided into a 70/15/15 split. There are 1190 patient records; in training, we used 255 patients, and in testing, 255 patients were used. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
+For traning, validation and testing, iterative stratification preserved the distributions for labels across training, validation and testing. The \texttt{PREDS\_TAH} complication 14 positive cases in the training set, 
+3 in the validation set, and 3 in the test set. This is a show for that there is a significant class imbalance across the dataset.
 
 \subsection{Cross Validation}
 
