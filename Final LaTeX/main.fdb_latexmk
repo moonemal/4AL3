@@ -1,13 +1,13 @@
 # Fdb version 4
-["bibtex main"] 1796929504.70734 "main.aux" "main.bbl" "main" 1796932773.35839 0
+["bibtex main"] 1796935646.98568 "main.aux" "main.bbl" "main" 1796935655.09321 0
   "./acl_natbib.bst" 1796881002.82615 45186 3d1af46d62cc9172ef6e42b56c1cd613 ""
   "./custom.bib" 1796929108.28815 2606 275b78a8b325efe9f1ec3a8a85e32dfd ""
-  "main.aux" 1796932773.15858 16903 a73c0d4f1a8e1b334a4a6a4aa59d2cc0 "pdflatex"
+  "main.aux" 1796935654.82767 16808 fefe7489b4ef6018c19f7f9dbd9a4962 "pdflatex"
   (generated)
   "main.bbl"
   "main.blg"
   (rewritten before read)
-["pdflatex"] 1796932768.19286 "main.tex" "main.pdf" "main" 1796932773.35872 2
+["pdflatex"] 1796935647.25188 "main.tex" "main.pdf" "main" 1796935655.09375 0
   "/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/base/8r.enc" 1165713224 4850 80dc9bab7f31fb78a000ccfed0e27cab ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/enc/dvips/inconsolata/i4-t1-0.enc" 1558214095 7631 5169ff1acd97ff1c4ab83563c99f96f4 ""
   "/usr/local/texlive/2026basic/texmf-dist/fonts/tfm/adobe/times/ptmb8r.tfm" 1136768653 4524 6bce29db5bc272ba5f332261583fee9c ""
@@ -139,7 +139,6 @@
   "graphs/binary_metrics.png" 1796929108.33407 297290 9f666b50b4f8eed68a07091c50b0ad42 ""
   "graphs/binary_val_test_bar_graph.png" 1796929108.33777 88197 7755fcfbbf5baf73aaca3299eb4995ad ""
   "graphs/incorrect_pred_individual_patients.png" 1796929108.34046 86775 212420795fd07c2d2c4082567fb90fb3 ""
-  "graphs/l1_stage1_loss.png" 0 -1 0 ""
   "graphs/l2_stage1_grid.png" 1796884833.78148 159421 4445c192564e186ff74e400a9de9a8f6 ""
   "graphs/l2_stage1_loss.png" 1796884833.80216 36023 6560094118fd3726899d635090122aab ""
   "graphs/l2_stage1_summary.png" 1796884833.80849 106890 19c091432fcd462f4faa3cafb83be391 ""
@@ -153,10 +152,10 @@
   "graphs/table_eval.png" 1796929866.45473 138571 e802474ce2301fc382016f8664c99fa7 ""
   "graphs/val_test_ROC_bar.png" 1796929108.34494 89948 fd0951c8ad6daae1c54f6187fc65a408 ""
   "graphs/val_test_avg_metrics.png" 1796929108.34936 122490 244ba800b372ceaa89a2a7c9df468e78 ""
-  "main.aux" 1796932773.15858 16903 a73c0d4f1a8e1b334a4a6a4aa59d2cc0 "pdflatex"
-  "main.bbl" 1796929504.87221 2550 6d908b5211f72ee2ec81ee93280001ad "bibtex main"
-  "main.out" 1796932773.16076 5087 26c154773294ae09b3484ba83a66fd68 "pdflatex"
-  "main.tex" 1796932761.0315 74446 537ba684422754fb88ee2bb615bbbe87 ""
+  "main.aux" 1796935654.82767 16808 fefe7489b4ef6018c19f7f9dbd9a4962 "pdflatex"
+  "main.bbl" 1796935647.19684 2550 6d908b5211f72ee2ec81ee93280001ad "bibtex main"
+  "main.out" 1796935654.83119 5087 26c154773294ae09b3484ba83a66fd68 "pdflatex"
+  "main.tex" 1796935549.64946 74271 39c7446c67a69015750203e7e871a504 ""
   (generated)
   "main.aux"
   "main.fls"
