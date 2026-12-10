@@ -291,7 +291,7 @@ lowest validation loss.
 
 The L1 model achieved a mean binary macro F1-score of 0.5124, 
 compared to the majority-class baseline score of 0.4807 and 
-the original intermediate weighted model score of 0.5153. 
+the original intermediate weighted model score of 0.5145. 
 Although the model outperformed the majority-class baseline, 
 it performed slightly worse than the unregularized intermediate 
 weighted model. For the \texttt{LET\_IS} target, the model 
@@ -349,9 +349,9 @@ independently of changes in class weighting.
 Each config is evaluated using a mean positive class F1-score, 
 mean binary ROC-AUC score, mean binary average precision, 
 \texttt{LET\_IS} macro F1, \texttt{LET\_IS} macro ROC-AUC, 
-\texttt{LET\_IS} accuracy, and combined ROC-AUC. From this the 
-config with highest combined validation ROC-AUC score is 
-selected as best performing,
+\texttt{LET\_IS} accuracy, and combined ROC-AUC. Looking at the configurations, the best configuration was Alpha = 0.5 and L1 = 0.001 which had the highest ROC-AUC of 0.7483 with a binary ROC-AUC of 0.6516 and a \texttt{LET\_IS} ROC-AUC of 0.8449.  It also had the highest \texttt{LET\_IS} macro F1 of 0.2920 out of all 12 configurations. As default threshold 0.5 its binary macro F1 only 0.4834, barely above the majority class baseline of 0.4807, and its mean positive class F1 was only 0.0058, meaning it rarely identified the actual complications. L1 strength of 0.01 performed the worst for the alpha values, Alpha = 1.0 had the lowest combined ROC-AUC regardless of the L1 strength. Configuration was carried forward being the best L1 model in Table~\ref{tab:final}.
+
+
 
 
 \subsubsection{L2 Regularization Experiments}\label{sec:l2}
@@ -393,7 +393,7 @@ This experiment uses the same model from Stage 1 where Alpha = 0.5 and L2 streng
 
 For each of the binary targets, thresholds from 0.05 to 0.95 were tested on the validation set, and the threshold with the highest value for Macro F1 was chosen for that target. Macro F1 was used instead of positive-class F1 because it averages the F1 of both the positive and negative classifications, so a threshold has to catch real positives while still correctly predicting patients with a ``no'' classification. LET\_IS does not need this, as it predicts the class with the highest probability rather than using a threshold.
 
-All the thresholds were between 0.21 and 0.45, which were below the default value of 0.5 used in the Stage 1 experiment. The number of positive predictions increased from 13 to 137 with 39 being true positives. This is a good change as an early warning predictor for medical complications predicting more false positives(within reason) is preferred over missing a prediction. Some binary targets such as \texttt{JELUD\_TAH}, \texttt{FIBR\_JELUD} and \texttt{P\_IM\_STEN} still had no positive predictions, however it was an overall improvement. The Macro Recall for a lot of the binary targets that was at 0.50 increased ranging from around 0.50 - 0.70. Taking the mean of all the Macro F1 scores of the binary targets from Stage 1 and Stage 2, the mean Macro F1 increased from 0.490 to 0.561. The thresholds do not impact the ROC-AUC as it is threshold independent, and therefore this idea of threshold tuning was carried forwards to the next experiment.
+All the thresholds were between 0.21 and 0.45, which were below the default value of 0.5 used in the Stage 1 experiment. The number of positive predictions increased from 13 to 137 with 39 being true positives. This is a good change as an early warning predictor for medical complications predicting more false positives (within reason) is preferred over missing a prediction. Some binary targets such as \texttt{JELUD\_TAH}, \texttt{FIBR\_JELUD} and \texttt{P\_IM\_STEN} still had no positive predictions, however it was an overall improvement. The Macro Recall for a lot of the binary targets that was at 0.50 increased ranging from around 0.50 - 0.70. Taking the mean of all the Macro F1 scores of the binary targets from Stage 1 and Stage 2, the mean Macro F1 increased from 0.490 to 0.561. The thresholds do not impact the ROC-AUC as it is threshold independent, and therefore this idea of threshold tuning was carried forwards to the next experiment.
 
 \begin{figure}[H]
     \centering
@@ -444,7 +444,7 @@ The batch normalization on its own caused the model to stop training early (trai
 
 The best configuration was ``Paper-sized'' with batch normalization and a dropout rate of 0.4, which had the highest combined ROC-AUC of 0.7852, while the next best configuration only had a combined ROC-AUC of 0.7648. It also had the highest binary ROC-AUC of 0.6948 and LET\_IS ROC-AUC of 0.8756. This shows that the larger network only improved the model once batch normalization and dropout were added which is a very similar setup to Makhmudov et al.
 
-The threshold tuning resulted in a mean binary Macro F1 of 0.558 the and LET\_IS Macro F1 was 0.216. It also resulted in all 11 binary targets having at least one true positive. 318 positive predictions were made with 65 true positives. It also managed to predict all 8 LET\_IS classes.
+The threshold tuning resulted in a mean binary Macro F1 of 0.558 and the LET\_IS Macro F1 was 0.216. It also resulted in all 11 binary targets having at least one true positive. 318 positive predictions were made with 65 true positives. It also managed to predict all 8 LET\_IS classes.
 
 Therefore the final configuration for L2 regularization experiments was ``Paper-sized'' [512, 256, 128] architecture, with Alpha = 0.5, L2 = 0.01, batch normalization, a dropout rate of 0.4 and tuned thresholds for each binary target.
 
@@ -492,9 +492,7 @@ Among the original MLP configurations, the model with the 48-hour observation wi
    \label{fig:let-avg-metrics}
 \end{figure}
 
-
-As illustrated in Figures 12 and 13 below, validation precision for the binary complications was more stable under the 48-hour observation window than the 72-hour observation window during the later stages of training. For the 72-hour model, validation precision peaked at approximately 0.30 at epoch 8 before gradually declining to 0.21. In contrast, the validation precision of the 48-hour model remained relatively stable between approximately 0.23 and 0.25 from epoch 6 onwards. The 72-hour model also exhibited a larger divergence between training and validation precision toward the end of training, whereas both configurations demonstrated relatively similar recall progression.
-
+As illustrated in Figures~\ref{fig:48-hours} and~\ref{fig:72-hours} below, validation precision for the binary complications was more stable under the 48-hour observation window than the 72-hour observation window during the later stages of training. For the 72-hour model, validation precision peaked at approximately 0.30 at epoch 8 before gradually declining to 0.21. In contrast, the validation precision of the 48-hour model remained relatively stable between approximately 0.23 and 0.25 from epoch 6 onwards. The 72-hour model also exhibited a larger divergence between training and validation precision toward the end of training, whereas both configurations demonstrated relatively similar recall progression.
 
 \begin{figure}[H]
    \centering
@@ -541,7 +539,7 @@ Majority Baseline & N/A & 48 h & 0.5 & 0.5 & 0.5 & 0.4807 & 0.1144 \\
 Original MLP (progress report) & $\alpha$ = 0.7 & 48 h & 0.6328 & 0.8251 & 0.7290 & 0.5145 & 0.2207 \\
 L1 Best & $\alpha$ = 0.5, L1 = 0.001 & 48 h & 0.6516 & 0.8449 & 0.7483 & 0.4834 & 0.2920 \\
 L2 Best & $\alpha$ = 0.5, L2 = 0.01, dropout = 0.4 & 48 h & 0.6948 & 0.8756 & 0.7852 & 0.5581 & 0.2158 \\
-48h vs 72h Best & $\alpha$ = 0.7, L2 = 0.001, dropout = 0.4 & 72 h & 0.6944 & 0.8521 & 0.773 & 0.5535 & 0.2886 \\
+48h vs 72h Best & $\alpha$ = 0.7, L2 = 0.001, dropout = 0.4 & 72 h & 0.6944 & 0.8521 & 0.7733 & 0.5535 & 0.2886 \\
 \hline
 \end{tabular}%
 }
@@ -567,7 +565,7 @@ The final model also outperformed the original MLP from the progress report, whi
 
 \subsection{Evaluation Strategy}
 
-To ensure the correct model was chosen, we evaluated multiple models. For this test set, we evaluated L1 regularization, L2 regularization, and the difference between data for 48/72 hours.
+To ensure the correct model was chosen, we evaluated multiple models. On the validation set, we evaluated L1 regularization, L2 regularization, and the difference between data for 48/72 hours.
 
 We used fixed training, validation, and testing to evaluate performance and generalize the MLP across 11 binary complications and one eight-class categorical outcome. The training set is used to understand model parameters; validation is used for hyperparameter selection, comparison of code architecture, early stopping and the decision threshold. Test set is held for the final evaluation of L2 for an unbiased performance of the unseen patient data.
 
@@ -575,31 +573,25 @@ Through a grid search of 18 different configurations, different network architec
 
 \subsection{Training, Validation, Test Splits}
 
-The 1700 patient records are divided into a 70/15/15 split. There are 1190 patient records; in training, we used 255 patients, and in testing, 255 patients were used. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
-For traning, validation and testing, iterative stratification preserved the distributions for labels across training, validation and testing. The \texttt{PREDS\_TAH} complication 14 positive cases in the training set, 
+The 1700 patient records are divided into a 70/15/15 split. There are 1190 patient records in training, 255 patients in validation, and 255 patients in testing. In the \texttt{LET\_is} outcome column, class 0 accounts for 84.3\% of the validation set. From the training set, it was clear there needs to be features for class-weighted binary cross-entropy and class-weighted sparse categorical cross-entropy, with class weights calculated exclusively from the training set.
+For training, validation and testing, iterative stratification preserved the distributions for labels across training, validation and testing. The \texttt{PREDS\_TAH} complication 14 positive cases in the training set, 
 3 in the validation set, and 3 in the test set. This is a show for that there is a significant class imbalance across the dataset.
 
 \subsection{Cross Validation}
 
-In this test set, K-fold cross-validation wasn't used. Instead, a fixed holdout validation strategy was implemented, showing model configurations to be evaluated consistently using a similar validation set. Patients of 5 epochs, resotre model weights associated with lowest validation loss. The models were trained for 50 epochs along with a batch size of 32.
+In this test set, K-fold cross-validation wasn't used. Instead, a fixed holdout validation strategy was implemented, showing model configurations to be evaluated consistently using a similar validation set. Early stopping with a patience of 5 epochs was used to restore the model weights associated with the lowest validation loss. The models were trained for 50 epochs along with a batch size of 32.
 
-To evaluate the dataset, different metrics were used to get an understanding of which model is the best fit. There were comparisons drawn including accuracy, precision, recall, F1-score, macro F1-score, ROC-AUC, PR-AUC, Confusion matrix, and lastly the combined ROC-AUC. The decision threshold were set to 0.5. However, resulted in very positive predictions for complications.
+To evaluate the dataset, different metrics were used to get an understanding of which model is the best fit. There were comparisons drawn including accuracy, precision, recall, F1-score, macro F1-score, ROC-AUC, PR-AUC, Confusion matrix, and lastly the combined ROC-AUC. The decision threshold were set to 0.5. However this resulted in very few positive predictions for complications.
 
 \subsection{The adequacy of metrics from the progress report}
 
-The metrics that were introduced during the progress report stage provided a useful foundation for evaluating model performance. Accuracy alone was found to be insufficient since there was a significant class imbalance across complication outcomes. A model could have high accuracy because it identifies patients with high complications.
+The metrics that were introduced during the progress report stage provided a useful foundation for evaluating model performance. Accuracy alone was found to be insufficient since there was a significant class imbalance across complication outcomes. A model could have high accuracy even if it fails to identify patients with complications.
 
-Looking at an example: architecture experiments, the selected configuration achieved \texttt{LET\_IS} validation accuracy of 80.39\%, the macro F1-score of 0.2158. The mean positive class F1-score was 0.0455 at the default classification threshold of 0.5.
+Looking at an example: in the batch normalization and dropout experiments, the selected configuration achieved \texttt{LET\_IS} validation accuracy of 80.39\%, the macro F1-score of 0.2158. The mean positive class F1-score was 0.0455 at the default classification threshold of 0.5.
 
 Greater emphasis was placed on macro F1, ROC-AUC, PR-AUC, and the confusion matrix analysis. A more comprehensive understanding was formed from the model's ability to identify potential complications
-\begin{figure}[H]
-    \centering
-    \includegraphics[width=\columnwidth]{graphs/table_eval.png}
-    \caption{Metrics for the L2 regularization}
-    \label{fig:Table for evaluation}
-\end{figure}
 
-As mentioned, and as can be seen in the table, a mean binary accuracy of 83.49\%, a macro F1-score of 0.5193, and a ROC-AUC of 0.6399 were achieved. \texttt{PREDS\_TAH} had an accuracy of 98.82\%, a macro F1-score of 0.4970, and a macro recall of 0.5. \texttt{LET\_IS} had an accuracy of 74.90\%, but a lower F1-score of 0.2094; this indicates that there are issues with the classification of outcomes across the categories. Looking at the table, it is clear that \texttt{FIBR\_JELUD} had the highest ROC-AUC among the binary complications at 0.8502, which shows stronger nonlinear performance. Incorporating macro F1, ROC-AUC, PR-AUC, and the confusion matrix is pivotal to understanding the model's performance.
+As mentioned, and as can be seen in Figure~\ref{fig:bin-metrics}, a mean binary accuracy of 85.28\%, a macro F1-score of 0.5365, and a ROC-AUC of 0.6523 were achieved. \texttt{PREDS\_TAH} had an accuracy of 87.84\%, a macro F1-score of 0.4676, and a macro recall of 0.4444. \texttt{LET\_IS} had an accuracy of 76.08\%, but a lower F1-score of 0.1867; this indicates that there are issues with the classification of outcomes across the categories. Looking at the table, it is clear that \texttt{FIBR\_JELUD} had the highest ROC-AUC among the binary complications at 0.8808, which shows stronger nonlinear performance. Incorporating macro F1, ROC-AUC, PR-AUC, and the confusion matrix is pivotal to understanding the model's performance.
 
 \section{Progress}\label{sec:progress}
 
@@ -652,10 +644,10 @@ The error analysis was conducted on the final optimal MLP implementation using t
 For the binary complications, FIBR\_JELUD achieved the highest ROC-AUC of 0.8808 and the highest recall of 83.47\% with the positive class recall of 80.00\%, where it correctly identifies 8 out of 10 actual positive cases. P\_IM\_STEN has the highest macro F1-score of 63.17\% and the highest positive class precision of 33.33\%. For the LET\_IS multiclass target, the model showed a greater ability to predict classes 0 and 1 and achieved class-specific F1-scores of 87.56\% and 51.28\%, respectively. The two classes also achieved the highest recall of 85.51\% and 58.82\%, respectively. However, the stronger performance of class 0 may reflect its substantially greater representation in the training dataset.
 
 
-The model did face difficulties in correctly identifying many actual positive cases. As shown in Figure 1, for instance, PREDS\_TAH and JELUD\_TAH had a 100\% false negative rate, since they were not able to identify any of their actual positive cases. For the multiclass LET\_IS target, the model failed to correctly classify any patients belonging to classes 2, 4, 5, 6, and 7. All the classes and the target had high accuracies, but these findings demonstrate the limitations of relying on overall accuracy when evaluating predictive performance on a highly imbalanced dataset.
+The model did face difficulties in correctly identifying many actual positive cases. As shown in Figure~\ref{fig:bin-error-stats}, for instance, PREDS\_TAH and JELUD\_TAH had a 100\% false negative rate, since they were not able to identify any of their actual positive cases. For the multiclass LET\_IS target, the model failed to correctly classify any patients belonging to classes 2, 4, 5, 6, and 7. All the classes and the target had high accuracies, but these findings demonstrate the limitations of relying on overall accuracy when evaluating predictive performance on a highly imbalanced dataset.
 
 
-After conducting experiments with different models, each result demonstrated differences in the discriminatory and classification performance of the model configurations. Although the introduction of L1 regularization resulted in a slight decrease in binary macro F1-score from 0.5153 to 0.5124 compared with the original intermediate weighted MLP from the progress report, the model continued to outperform the majority-class baseline. Similarly, the introduction of L2 regularization improved the combined ROC-AUC from 0.7399 to 0.7465; however, the model continued to struggle with identifying positive complication cases. These findings suggest that regularization alone was insufficient to address the classification difficulties associated with the substantial class imbalance. The introduction of threshold tuning, batch normalization and dropout resulted in the final MLP achieving the highest combined ROC-AUC of 0.7852, with binary and LET\_IS ROC-AUC scores of 0.6948 and 0.8756, respectively. Furthermore, the number of correctly identified positive complication cases increased from 39 in the threshold-tuned L2 model to 65 in the final MLP. However, this improvement was accompanied by an increase in false positives from 98 to 253. Despite achieving the highest combined ROC-AUC, the final model's binary macro F1-score of 0.558 remained slightly below the 0.561 achieved during the initial threshold-tuning experiment. Although the final MLP demonstrated the strongest overall discriminatory performance during validation, further evaluation was necessary to determine whether these improvements generalized to unseen patient records. Therefore, the validation and test performance of the final MLP was compared to examine its generalization capabilities and identify whether the classification difficulties observed during experimentation persisted on the independent test set.
+After conducting experiments with different models, each result demonstrated differences in the discriminatory and classification performance of the model configurations. Although the introduction of L1 regularization resulted in a slight decrease in binary macro F1-score from 0.5145 to 0.5124 compared with the original intermediate weighted MLP from the progress report, the model continued to outperform the majority-class baseline. Similarly, the introduction of L2 regularization improved the combined ROC-AUC from 0.7399 to 0.7465; however, the model continued to struggle with identifying positive complication cases. These findings suggest that regularization alone was insufficient to address the classification difficulties associated with the substantial class imbalance. The introduction of threshold tuning, batch normalization and dropout resulted in the final MLP achieving the highest combined ROC-AUC of 0.7852, with binary and LET\_IS ROC-AUC scores of 0.6948 and 0.8756, respectively. Furthermore, the number of correctly identified positive complication cases increased from 39 in the threshold-tuned L2 model to 65 in the final MLP. However, this improvement was accompanied by an increase in false positives from 98 to 253. Despite achieving the highest combined ROC-AUC, the final model's binary macro F1-score of 0.558 remained slightly below the 0.561 achieved during the initial threshold-tuning experiment. Although the final MLP demonstrated the strongest overall discriminatory performance during validation, further evaluation was necessary to determine whether these improvements generalized to unseen patient records. Therefore, the validation and test performance of the final MLP was compared to examine its generalization capabilities and identify whether the classification difficulties observed during experimentation persisted on the independent test set.
 
 
 \begin{figure}[H]
@@ -682,7 +674,7 @@ After conducting experiments with different models, each result demonstrated dif
 \end{figure}
 
 
-As illustrated in Figures 6 and 7, decreases were observed across all five aggregate evaluation metrics for both the binary complications and the multiclass LET\_IS target. Although the average binary complication accuracy remained relatively consistent, decreasing from 86.06\% to 85.28\%, the ROC-AUC experienced a greater decrease from 0.6948 to 0.6523. A more substantial decrease in ROC-AUC was observed for LET\_IS, from 0.8756 to 0.7744. Furthermore, the macro F1-score decreased from 0.5581 to 0.5365 for the binary complications and from 0.2158 to 0.1867 for LET\_IS. These findings suggest that the final MLP demonstrated a stronger ability to retain its predictive performance for the binary complications than for the multiclass LET\_IS target. Despite the improvements achieved throughout experimentation, the classification difficulties associated with the imbalanced dataset persisted on unseen patient records.
+As illustrated in Figures~\ref{fig:val-test-metrics}--\ref{fig:let-val-test-bar}, decreases were observed across all five aggregate evaluation metrics for both the binary complications and the multiclass LET\_IS target. Although the average binary complication accuracy remained relatively consistent, decreasing from 86.06\% to 85.28\%, the ROC-AUC experienced a greater decrease from 0.6948 to 0.6523. A more substantial decrease in ROC-AUC was observed for LET\_IS, from 0.8756 to 0.7744. Furthermore, the macro F1-score decreased from 0.5581 to 0.5365 for the binary complications and from 0.2158 to 0.1867 for LET\_IS. These findings suggest that the final MLP demonstrated a stronger ability to retain its predictive performance for the binary complications than for the multiclass LET\_IS target. Despite the improvements achieved throughout experimentation, the classification difficulties associated with the imbalanced dataset persisted on unseen patient records.
 
 
 \begin{figure}[H]
@@ -693,13 +685,13 @@ As illustrated in Figures 6 and 7, decreases were observed across all five aggre
 \end{figure}
 
 
-However, the extent of generalization varied considerably across individual complications. As illustrated in Figure Z, the ROC-AUC for A\_V\_BLOK decreased from 0.8041 to 0.5266, whereas FIBR\_JELUD demonstrated an improvement from 0.7463 to 0.8808. This indicates that the aggregate evaluation metrics do not fully capture the variability in generalization performance across individual prediction targets.
+However, the extent of generalization varied considerably across individual complications. As illustrated in Figure~\ref{fig:val-test-ROC}, the ROC-AUC for A\_V\_BLOK decreased from 0.8041 to 0.5266, whereas FIBR\_JELUD demonstrated an improvement from 0.7463 to 0.8808. This indicates that the aggregate evaluation metrics do not fully capture the variability in generalization performance across individual prediction targets.
 
 
-One of the patterns observed in the binary complication predictions was the tendency to overpredict positive cases. As shown in Figure 1, 8 out of 11 binary complications had a greater number of predicted positive cases than actual positive cases, resulting in a total of 271 false positives and 142 false negatives. However, overprediction did not necessarily improve the identification of actual positive cases. For example, PREDS\_TAH has three actual positive cases, and the model predicted 28 positive cases with none of them being correct. DRESSLER had identical actual and predicted positive cases with 11 each, but only one positive case was correctly identified. These findings indicate that the model struggles not only with determining the occurrence of complications but also with distinguishing between patients who experience them and those who do not.
+One of the patterns observed in the binary complication predictions was the tendency to overpredict positive cases. As shown in Figure~\ref{fig:bin-error-stats}, 8 out of 11 binary complications had a greater number of predicted positive cases than actual positive cases, resulting in a total of 271 false positives and 142 false negatives. However, overprediction did not necessarily improve the identification of actual positive cases. For example, PREDS\_TAH has three actual positive cases, and the model predicted 28 positive cases with none of them being correct. DRESSLER had identical actual and predicted positive cases with 11 each, but only one positive case was correctly identified. These findings indicate that the model struggles not only with determining the occurrence of complications but also with distinguishing between patients who experience them and those who do not.
 
 
-Another pattern is that the model continues to struggle with minority-class identification despite the implementation of weighted loss functions. As shown in Figure 3, the support or the actual cases for class 0 is very high with 214 cases, therefore, with very high precision, recall, and F1-score of 89.71\%, 85.51\% and 0.8756, respectively. But as the number of actual cases in a class decreases, so do the predictions. For instance, classes 2, 4, 5, 6, and 7 have fewer than 5 actual cases and as a result have 0 predictions, with all precision, recall and F1-score being 0.
+Another pattern is that the model continues to struggle with minority-class identification despite the implementation of weighted loss functions. As shown in Figure~\ref{fig:let-metrics}, the support or the actual cases for class 0 is very high with 214 cases, therefore, with very high precision, recall, and F1-score of 89.71\%, 85.51\% and 0.8756, respectively. But as the number of actual cases in a class decreases, so do the predictions. For instance, classes 2, 4, 5, 6, and 7 have fewer than 5 actual cases and as a result have 0 predictions, with all precision, recall and F1-score being 0.
 
 
 \begin{figure}[H]
@@ -819,7 +811,7 @@ Anaum Sajjad worked on the initial progress report model implementations, and th
 
 Bhavya Patel worked on the data preprocessing and the L2 regularization experiments, and selected the final model. She wrote the sections: ``Dataset'' (from the progress report), updating the implementation sections from the progress report, the ``L2 Regularization Experiments'' section, ``Final Model Selection'' section and ``Progress''.
 
-Lakysha Moonemalle worked on the L1 regularization experiments, Baseline model, and wrote out sections "Introduction" (from the progress report), "Related work"  (from the progress report), updated the implementation section and did the "Evaluation" section.
+Lakysha Moonemalle worked on the L1 regularization experiments, Baseline model, and wrote out sections ``Introduction'' (from the progress report), ``Related work'' (from the progress report), updated the implementation section and did the ``Evaluation'' section.
 
 Any sections that were not listed above were worked on collectively by all members.
  
@@ -837,5 +829,6 @@ ChatGPT was used by all the members of the group for boilerplate code snippets a
 % \label{sec:appendix}
 
 % This is an appendix.
+
 
 \end{document}
